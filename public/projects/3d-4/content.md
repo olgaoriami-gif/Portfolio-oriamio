@@ -77,9 +77,7 @@ cover: img-cover-4.png
 
 ![](/projects/3d-4/img-result-50.png)
 
-:::one-columns{padding=24 pb=12 pt=12 align="left"}
 В какой-то момент мне захотелось поэкспериментировать с вставкой 3D-объектов в реальные сцены. Машина наша модель "Ласточки" была создана в Blender для флоу прохождения самоосмотра при ДТП + фото улицы Москвы.
-:::
 
 :::gallery
 ![6/6](/projects/3d-4/Image%20Policy/img-result-41.png)
