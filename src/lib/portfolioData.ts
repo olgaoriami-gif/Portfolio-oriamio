@@ -25,6 +25,12 @@ export const portfolioItems: PortfolioItem[] = [
   { type: 'project', id: '3d-4', category: '3d' },
   { type: 'project', id: '3d-5', category: '3d' },
   { type: 'project', id: '3d-6', category: '3d' },
+  { type: 'project', id: '3d-7', category: '3d' },
+  { type: 'project', id: '3d-8', category: '3d' },
+  { type: 'project', id: '3d-9', category: '3d' },
+  { type: 'project', id: '3d-10', category: '3d' },
+  { type: 'project', id: '3d-11', category: '3d' },
+  { type: 'project', id: '3d-12', category: '3d' },
 
   // ── 2D ──────────────────────────────────────────────
   { type: 'project', id: '2d-1', category: '2d' },

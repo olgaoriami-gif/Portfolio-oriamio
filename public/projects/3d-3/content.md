@@ -9,7 +9,7 @@ cover: img-cover-3.png
 
 ![](/projects/3d-3/img-cover-3.png)
 
-Описание проекта.
+Иногда у заказчиков случаются странные требования, например, не использовать галочку напряму для страниц успеха, потому что они там видят конкурента. Иногда ограничения заставляют проявлять смекалку и находить выходы из положения, это одна из таких работ.
 
 :::gallery
 ![6](/projects/3d-3/img-result-1.png)
@@ -22,7 +22,3 @@ cover: img-cover-3.png
 ![6](/projects/3d-3/img-result-4.png)
 ![6](/projects/3d-3/img-result-5.png)
 :::
-
-<video autoplay muted loop playsinline style="width: 60%; margin: 24px auto">
-  <source src="/projects/3d-3/rgs-success2.mp4" type="video/mp4" />
-</video>
