@@ -156,6 +156,7 @@ export default defineConfig({
   base: '/Portfolio-oriamio/',
   plugins: [react(), portfolioDrafts(), stripOptimizedOriginals()],
   server: {
+    strictPort: true,
     watch: {
       ignored: ['**/*.mp4'],
     },
