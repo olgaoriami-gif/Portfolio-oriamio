@@ -151,9 +151,8 @@ function stripOptimizedOriginals(): Plugin {
 }
 
 export default defineConfig({
-  // GitHub Pages project site: https://olgaoriami-gif.github.io/Portfolio-oriamio/
-  // When a custom domain is connected, change base to '/'.
-  base: '/Portfolio-oriamio/',
+  // Custom domain: https://oriamio.space/
+  base: '/',
   plugins: [react(), portfolioDrafts(), stripOptimizedOriginals()],
   server: {
     strictPort: true,
