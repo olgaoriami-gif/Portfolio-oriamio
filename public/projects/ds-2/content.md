@@ -10,31 +10,19 @@ cover: img-cover-8.png
 
 Описание проекта.
 
-![](/projects/ds-2/20.png)
-
-![](/projects/ds-2/15.png)
-
-![](/projects/ds-2/16.png)
-
 :::gallery
+![12](/projects/ds-2/20.png)
+![12](/projects/ds-2/15.png)
+![12](/projects/ds-2/16.png)
 ![6/6](/projects/ds-2/17.png)
 ![6/6](/projects/ds-2/18.png)
+![12](/projects/ds-2/22.png)
+![12](/projects/ds-2/23.png)
+![12](/projects/ds-2/21.png)
+![12](/projects/ds-2/19.png)
+![12](/projects/ds-2/24.png)
+![12](/projects/ds-2/25.png)
+![12](/projects/ds-2/26.png)
+![12](/projects/ds-2/27.png)
+![12](/projects/ds-2/28.png)
 :::
-
-![](/projects/ds-2/22.png)
-
-![](/projects/ds-2/23.png)
-
-![](/projects/ds-2/21.png)
-
-![](/projects/ds-2/19.png)
-
-![](/projects/ds-2/24.png)
-
-![](/projects/ds-2/25.png)
-
-![](/projects/ds-2/26.png)
-
-![](/projects/ds-2/27.png)
-
-![](/projects/ds-2/28.png)

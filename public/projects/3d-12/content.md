@@ -15,20 +15,14 @@ cover: img-cover-12.png
   <source src="/projects/3d-12/INTRO-02-1.mp4" type="video/mp4" />
 </video>
 
-![](/projects/3d-12/LENTA%20TRAILER.png)
-
 :::gallery
+![12](/projects/3d-12/LENTA%20TRAILER.png)
 ![4](/projects/3d-12/Step%202.png)
 ![4](/projects/3d-12/Step%203.png)
 ![4](/projects/3d-12/Step%204.png)
-:::
-
-:::gallery{cols=2}
-
 <video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-12/Dino_1.mp4" type="video/mp4" />
 </video>
-
 <video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-12/Dly%20narezki%202_2_1.mp4" type="video/mp4" />
 </video>

@@ -16,17 +16,17 @@ cover: img-cover-10.png
 :::gallery
 ![6](/projects/3d-10/6dea26161122283.63cf7e6d7a1cd.png.webp)
 ![6](/projects/3d-10/6e6a9b161122283.63ce642296338.png.webp)
+![12](/projects/3d-10/9ba797161122283.63c7bfa85cdf4.png.webp)
 :::
-
-![](/projects/3d-10/9ba797161122283.63c7bfa85cdf4.png.webp)
 
 <video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-10/Car.mp4" type="video/mp4" />
 </video>
 
-![](/projects/3d-10/3014eb161122283.63d18c1c97102.png.webp)
-
-![](/projects/3d-10/05d226161122283.63c7c67f9c0d0.png.webp)
+:::gallery
+![12](/projects/3d-10/3014eb161122283.63d18c1c97102.png.webp)
+![12](/projects/3d-10/05d226161122283.63c7c67f9c0d0.png.webp)
+:::
 
 <video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-10/Objects-Avto.mp4" type="video/mp4" />
@@ -38,23 +38,22 @@ cover: img-cover-10.png
   <source src="/projects/3d-10/Tow%20Truck%20Order.mp4" type="video/mp4" />
 </video>
 
-![](/projects/3d-10/16572d161122283.63bfe444e8f90.png.webp)
-
-![](/projects/3d-10/15eb92161122283.63f4686be8fa1.png.webp)
-
-![](/projects/3d-10/67cf0b161122283.63c01898acc52.png.webp)
-
-![](/projects/3d-10/74416f161122283.63c7c67f9ad2d.png.webp)
+:::gallery
+![12](/projects/3d-10/16572d161122283.63bfe444e8f90.png.webp)
+![12](/projects/3d-10/15eb92161122283.63f4686be8fa1.png.webp)
+![12](/projects/3d-10/67cf0b161122283.63c01898acc52.png.webp)
+![12](/projects/3d-10/74416f161122283.63c7c67f9ad2d.png.webp)
+:::
 
 <video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-10/%D0%A1onsultation-Auto%201.mp4" type="video/mp4" />
 </video>
 
-![](/projects/3d-10/871cba161122283.63bfe7d414f4f.png.webp)
-
-![](/projects/3d-10/6d134b161122283.63c7c67f97300.png.webp)
-
-![](/projects/3d-10/f7c2af161122283.63bfe444e808b.png.webp)
+:::gallery
+![12](/projects/3d-10/871cba161122283.63bfe7d414f4f.png.webp)
+![12](/projects/3d-10/6d134b161122283.63c7c67f97300.png.webp)
+![12](/projects/3d-10/f7c2af161122283.63bfe444e808b.png.webp)
+:::
 
 Product Design\
 Valera Pieuniou (2020—2021)\

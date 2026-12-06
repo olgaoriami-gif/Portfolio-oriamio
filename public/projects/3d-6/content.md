@@ -41,6 +41,7 @@ cover: img-cover-6.png
 
 :::
 
-![](/projects/3d-6/img-result-3.png)
-
-![](/projects/3d-6/img-result-4.png)
+:::gallery
+![12](/projects/3d-6/img-result-3.png)
+![12](/projects/3d-6/img-result-4.png)
+:::

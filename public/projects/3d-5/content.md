@@ -14,23 +14,17 @@ cover: img-cover-5.png
 
 :::
 
-![](/projects/3d-5/img-cover-5.png)
-
-![](/projects/3d-5/img-result-4.png)
-
 :::gallery
+![12](/projects/3d-5/img-cover-5.png)
+![12](/projects/3d-5/img-result-4.png)
 ![4](/projects/3d-5/img-result-5-1.png)
 ![4](/projects/3d-5/img-result-5-2.png)
 ![4](/projects/3d-5/img-result-5-3.png)
+![12](/projects/3d-5/img-result-2.png)
+![12](/projects/3d-5/img-result-3.png)
+![12](/projects/3d-5/img-result-7.png)
+![12](/projects/3d-5/img-result-8.png)
 :::
-
-![](/projects/3d-5/img-result-2.png)
-
-![](/projects/3d-5/img-result-3.png)
-
-![](/projects/3d-5/img-result-7.png)
-
-![](/projects/3d-5/img-result-8.png)
 
 :::one-columns{padding="24px" pb="60px" pt="60px" align="left"}
 
@@ -40,12 +34,9 @@ cover: img-cover-5.png
 
 :::
 
-![](/projects/3d-5/img-result-14.png)
-
 :::gallery
-
+![12](/projects/3d-5/img-result-14.png)
 ![4](/projects/3d-5/img-result-11.png)
 ![4](/projects/3d-5/img-result-12.png)
 ![4](/projects/3d-5/img-result-13.png)
-
 :::

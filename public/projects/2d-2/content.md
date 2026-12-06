@@ -21,9 +21,8 @@ cover: ONY/titul@2x.png
 ![4](/projects/2d-2/Artboard-1-copy@2x.png)
 ![4](/projects/2d-2/Artboard-2.png)
 ![4](/projects/2d-2/Artboard-8@2x.png)
+![12](/projects/2d-2/Artboard-7@2x.png)
 :::
-
-![](/projects/2d-2/Artboard-7@2x.png)
 
 <video autoplay muted loop playsinline>
   <source src="/projects/2d-2/FB-cover-5-rus.mp4" type="video/mp4" />
@@ -35,18 +34,14 @@ cover: ONY/titul@2x.png
 
 Моя задача была как можно понятнее передать опыт воссоздания объема в Adobe Illustrator для других иллюстраторов внутри компании и для сторонних аутсорс-команд. Были зафиксированы правила и основы, что со временем позволило нарастить библиотеку.
 
-![](/projects/2d-2/Gif/wBFQm_v5.png)
-
 :::gallery
+![12](/projects/2d-2/Gif/wBFQm_v5.png)
 ![4](/projects/2d-2/Gif/-N5d-Lu7.gif)
 ![4](/projects/2d-2/Gif/6iiSGe6L.gif)
 ![4](/projects/2d-2/Gif/DDXtfYJn.gif)
 ![4](/projects/2d-2/Gif/iNQ1Zyt7.gif)
 ![4](/projects/2d-2/Gif/lXpOK-QB.gif)
 ![4](/projects/2d-2/Gif/yO754hdg.gif)
-:::
-
-:::gallery
 ![8](/projects/2d-2/Gif/tR5umoPA.png)
 ![4](/projects/2d-2/Gif/4dy9JQNi.gif)
 :::
@@ -58,11 +53,7 @@ cover: ONY/titul@2x.png
 :::gallery
 ![7](/projects/2d-2/ONY/0@2x.png)
 ![5](/projects/2d-2/ONY/Line-arch.02@2x.png)
-:::
-
-![](/projects/2d-2/ONY/City@2x-8.png)
-
-:::gallery
+![12](/projects/2d-2/ONY/City@2x-8.png)
 ![3](/projects/2d-2/ONY/ColorLine-01@2x.png)
 ![3](/projects/2d-2/ONY/ColorLine-02@2x.png)
 ![3](/projects/2d-2/ONY/ColorLine-03@2x.png)
@@ -78,18 +69,16 @@ cover: ONY/titul@2x.png
 :::gallery
 ![6](/projects/2d-2/ONY/cons-01@2x.png)
 ![6](/projects/2d-2/ONY/Cons_02@2x.png)
-:::
-
-:::gallery
 ![6](/projects/2d-2/ONY/Car line@2x.png)
 ![6](/projects/2d-2/ONY/Line-04@2x.png)
 :::
 
 ## Персонажи
 
-![](/projects/2d-2/SKetch-2.png)
-
-![](/projects/2d-2/Character@2x.png)
+:::gallery
+![12](/projects/2d-2/SKetch-2.png)
+![12](/projects/2d-2/Character@2x.png)
+:::
 
 <video autoplay muted loop playsinline>
   <source src="/projects/2d-2/Final -FB.mp4" type="video/mp4" />
@@ -100,11 +89,7 @@ cover: ONY/titul@2x.png
 :::gallery
 ![6](/projects/2d-2/ONY/Ob-01@2x.png)
 ![6](/projects/2d-2/ONY/Ob-02@2x.png)
-:::
-
-![](/projects/2d-2/ONY/r-3@2x.png)
-
-:::gallery
+![12](/projects/2d-2/ONY/r-3@2x.png)
 ![3](/projects/2d-2/ONY/Элементы/pr-01@2x.png)
 ![3](/projects/2d-2/ONY/Элементы/pr-02@2x.png)
 ![3](/projects/2d-2/ONY/Элементы/pr-03@2x.png)
@@ -113,21 +98,11 @@ cover: ONY/titul@2x.png
 ![3](/projects/2d-2/ONY/Элементы/pr-12@2x.png)
 ![3](/projects/2d-2/ONY/Элементы/pr-07@2x.png)
 ![3](/projects/2d-2/ONY/Элементы/pr-08@2x.png)
-:::
-
-![](/projects/2d-2/8M-mail@2x.png)
-
-:::gallery
+![12](/projects/2d-2/8M-mail@2x.png)
 ![6](/projects/2d-2/ONY/Scale 02@2x-8.png)
 ![6](/projects/2d-2/ONY/Shad-01@2x.png)
-:::
-
-:::gallery
 ![6](/projects/2d-2/TXPN8eko.png)
 ![6](/projects/2d-2/zyvj_wQC.png)
-:::
-
-:::gallery
 ![6](/projects/2d-2/bprPL6PV.png)
 ![6](/projects/2d-2/Pvog2O9N.png)
 :::

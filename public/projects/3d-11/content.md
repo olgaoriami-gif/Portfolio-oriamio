@@ -13,40 +13,24 @@ cover: img-cover-11.png
   <source src="/projects/3d-11/%E2%80%94fin-2x_3.mp4" type="video/mp4" />
 </video>
 
-![](/projects/3d-11/779f00160934969.63e6049ad87c2.png.webp)
-
-![](/projects/3d-11/4e0ba4160934969.63e602cea8c8d.jpg.webp)
-
 :::gallery
+![12](/projects/3d-11/779f00160934969.63e6049ad87c2.png.webp)
+![12](/projects/3d-11/4e0ba4160934969.63e602cea8c8d.jpg.webp)
 ![6](/projects/3d-11/1415cd160934969.63e60494cbff6.png.webp)
 ![6](/projects/3d-11/e898ec160934969.63e60494cb11d.png.webp)
-:::
-
-![](/projects/3d-11/75b564160934969.63c2e2c403c2b.gif)
-
-:::gallery
+![12](/projects/3d-11/75b564160934969.63c2e2c403c2b.gif)
 ![6](/projects/3d-11/0df280160934969.63e6049687f7b.png.webp)
 ![6](/projects/3d-11/3398c7160934969.63e60496870d1.png.webp)
-:::
-
-![](/projects/3d-11/cef611160934969.63e602cea6c28.jpg.webp)
-
-![](/projects/3d-11/bdda81160934969.63e604978306f.png.webp)
-
-![](/projects/3d-11/736579160934969.63e602ca664e2.jpg.webp)
-
-![](/projects/3d-11/f9f87f160934969.63e6049ad39f8.png.webp)
-
-:::gallery
+![12](/projects/3d-11/cef611160934969.63e602cea6c28.jpg.webp)
+![12](/projects/3d-11/bdda81160934969.63e604978306f.png.webp)
+![12](/projects/3d-11/736579160934969.63e602ca664e2.jpg.webp)
+![12](/projects/3d-11/f9f87f160934969.63e6049ad39f8.png.webp)
 ![6](/projects/3d-11/fc2b2a160934969.63d14f164ca26.gif)
 ![6](/projects/3d-11/2f09fe160934969.63e602cb855e1.jpg.webp)
+![12](/projects/3d-11/31535d160934969.63e6049ad7547.png.webp)
+![12](/projects/3d-11/31a4d7160934969.63e605386f0d3.png.webp)
+![12](/projects/3d-11/fb3a8c160934969.63e60367ebc72.png.webp)
 :::
-
-![](/projects/3d-11/31535d160934969.63e6049ad7547.png.webp)
-
-![](/projects/3d-11/31a4d7160934969.63e605386f0d3.png.webp)
-
-![](/projects/3d-11/fb3a8c160934969.63e60367ebc72.png.webp)
 
 <video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-11/Objects-med.mp4" type="video/mp4" />
@@ -61,13 +45,12 @@ cover: img-cover-11.png
   <source src="/projects/3d-11/Call.mp4" type="video/mp4" />
 </video>
 
-![](/projects/3d-11/04bad9160934969.63f4964c3fb00.jpg.webp)
 :::gallery
+![12](/projects/3d-11/04bad9160934969.63f4964c3fb00.jpg.webp)
 ![6](/projects/3d-11/e01388160934969.63d14f179395b.gif)
 ![6](/projects/3d-11/e251a7160934969.63e6049a7489d.png.webp)
+![12](/projects/3d-11/812b3d160934969.63e6049ad4d69.png.webp)
 :::
-
-![](/projects/3d-11/812b3d160934969.63e6049ad4d69.png.webp)
 
 Product Design\
 Andrey Artemov\

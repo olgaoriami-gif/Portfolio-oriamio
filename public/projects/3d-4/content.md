@@ -20,31 +20,18 @@ cover: img-cover-4.png
 :::gallery
 ![6/6](/projects/3d-4/Image%20Policy/img-result-11.png)
 ![6/6](/projects/3d-4/Image%20Policy/img-result-12.png)
-:::
-
-:::gallery
 ![4/12](/projects/3d-4/Image%20Policy/img-result-13.png)
 ![4/6](/projects/3d-4/Image%20Policy/img-result-14.png)
 ![4/6](/projects/3d-4/Image%20Policy/img-result-16.png)
-:::
-
-:::gallery
 ![6/6](/projects/3d-4/Image%20Policy/img-result-17.png)
 ![6/6](/projects/3d-4/Image%20Policy/img-result-18.png)
-:::
-
-:::gallery
 ![6/6](/projects/3d-4/Image%20Policy/img-result-19.png)
 ![6/6](/projects/3d-4/Image%20Policy/img-result-15.png)
-:::
-
-:::gallery
 ![4/6](/projects/3d-4/Image%20Policy/img-result-8.png)
 ![4/6](/projects/3d-4/Image%20Policy/img-result-9.png)
 ![4/12](/projects/3d-4/Image%20Policy/img-result-10.png)
+![12](/projects/3d-4/img-result-48.png)
 :::
-
-![](/projects/3d-4/img-result-48.png)
 ::::
 
 ::::wrapper
@@ -54,15 +41,9 @@ cover: img-cover-4.png
 :::gallery
 ![6/6](/projects/3d-4/Image%20Policy/img-result-21.png)
 ![6/6](/projects/3d-4/Image%20Policy/img-result-22.png)
-:::
-
-:::gallery
 ![4/6](/projects/3d-4/Image%20Policy/img-result-23.png)
 ![4/6](/projects/3d-4/Image%20Policy/img-result-24.png)
 ![4/12](/projects/3d-4/Image%20Policy/img-result-25.png)
-:::
-
-:::gallery
 ![6/6](/projects/3d-4/Image%20Policy/img-result-26.png)
 ![6/6](/projects/3d-4/Image%20Policy/img-result-27.png)
 :::
@@ -82,17 +63,10 @@ cover: img-cover-4.png
 :::gallery
 ![6/6](/projects/3d-4/Image%20Policy/img-result-41.png)
 ![6/6](/projects/3d-4/Image%20Policy/img-result-42.png)
-:::
-
-:::gallery
 ![4/6](/projects/3d-4/Image%20Policy/img-result-43.png)
 ![4/6](/projects/3d-4/Image%20Policy/img-result-44.png)
 ![4/12](/projects/3d-4/Image%20Policy/img-result-45.png)
-:::
-
-![](/projects/3d-4/Image%20Policy/img-result-46.png)
-
-:::gallery
+![12](/projects/3d-4/Image%20Policy/img-result-46.png)
 ![6/12](/projects/3d-4/img-result-2.png)
 ![6/12](/projects/3d-4/img-result-3.png)
 :::
@@ -114,9 +88,8 @@ cover: img-cover-4.png
 
 ## Путешествия
 
-![](/projects/3d-4/img-result-49.png)
-
 :::gallery
+![12](/projects/3d-4/img-result-49.png)
 ![6/6](/projects/3d-4/Image%20Policy/img-result-29.png)
 ![6/6](/projects/3d-4/Image%20Policy/img-result-30.png)
 :::
@@ -127,15 +100,11 @@ cover: img-cover-4.png
 
 ## РГС-online
 
-![](/projects/3d-4/Image%20Policy/img-result-31.png)
-
 :::gallery
+![12](/projects/3d-4/Image%20Policy/img-result-31.png)
 ![4/4](/projects/3d-4/Image%20Policy/img-result-32.png)
 ![4/4](/projects/3d-4/Image%20Policy/img-result-33.png)
 ![4/4](/projects/3d-4/Image%20Policy/img-result-34.png)
-:::
-
-:::gallery
 ![6/6](/projects/3d-4/Image%20Policy/img-result-36.png)
 ![6/6](/projects/3d-4/Image%20Policy/img-result-37.png)
 :::
@@ -144,14 +113,10 @@ cover: img-cover-4.png
 
 ### Моделирование в Blender & Plasticity
 
-![](/projects/3d-4/img-result-56.png)
-
 :::gallery
+![12](/projects/3d-4/img-result-56.png)
 ![6/6](/projects/3d-4/img-result-52.png)
 ![6/6](/projects/3d-4/img-result-53.png)
-:::
-
-:::gallery
 ![6/6](/projects/3d-4/img-result-54.png)
 ![6/6](/projects/3d-4/img-result-55.png)
 :::

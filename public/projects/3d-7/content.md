@@ -9,8 +9,8 @@ cover: img-cover-9.png
 
 Эти работы стали для меня моментом проживания моей сложной операции и реабилитации после неё. Хрупкость нашего тела и стремление к восстановлению, не только физическому, но и духовному.
 
-![](/projects/3d-7/Boon%20series-01.png)
-
-![](/projects/3d-7/Boon%20series-02.png)
-
-![](/projects/3d-7/Boon%20series-03.png)
+:::gallery
+![12](/projects/3d-7/Boon%20series-01.png)
+![12](/projects/3d-7/Boon%20series-02.png)
+![12](/projects/3d-7/Boon%20series-03.png)
+:::
