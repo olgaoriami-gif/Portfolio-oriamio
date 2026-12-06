@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
 import AboutModal from './AboutModal'
+import Lightbox from './Lightbox'
 import { openAbout, useAboutState } from '@/lib/aboutStore'
 
 function Layout() {
@@ -28,6 +29,7 @@ function Layout() {
       </main>
       <Footer />
       <AboutModal />
+      <Lightbox />
     </div>
   )
 }

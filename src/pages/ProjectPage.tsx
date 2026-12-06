@@ -5,6 +5,7 @@ import ProjectContent from '@/components/ui/ProjectContent'
 import { portfolioItems } from '@/lib/portfolioData'
 import { isDraft } from '@/lib/drafts'
 import { projectContentFile, useProjectContent } from '@/lib/projectContent'
+import { openLightbox } from '@/lib/lightboxStore'
 
 type ProjectNavigationProps = {
   category: string
@@ -66,7 +67,12 @@ function ProjectPage() {
           style={{ backgroundColor: project.bgColor || 'var(--color-bg-card)' }}
         >
           {cover ? (
-            <img src={cover} alt={title} className="h-auto w-full" />
+            <img
+              src={cover}
+              alt={title}
+              onClick={() => openLightbox([{ src: cover, caption: title }])}
+              className="h-auto w-full cursor-zoom-in"
+            />
           ) : null}
           <div className="py-6 md:py-10">
             {content ? (

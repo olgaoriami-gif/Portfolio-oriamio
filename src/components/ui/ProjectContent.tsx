@@ -7,6 +7,7 @@ import { visit } from 'unist-util-visit'
 import type { Node, Parent } from 'unist'
 import { cn } from '@/lib/utils'
 import { typograph } from '@/lib/typograph'
+import { openLightbox } from '@/lib/lightboxStore'
 
 type ProjectContentProps = {
   markdown: string
@@ -358,7 +359,26 @@ function ProjectContent({ markdown }: ProjectContentProps) {
                 alt={caption || ''}
                 loading="lazy"
                 decoding="async"
-                className="h-auto w-full rounded-2xl"
+                onClick={(event) => {
+                  const target = event.currentTarget
+                  if (target.closest('a')) return
+                  if (typeof src !== 'string') return
+                  const root = containerRef.current
+                  const imgs = root
+                    ? Array.from(root.querySelectorAll('img'))
+                    : [target]
+                  const index = Math.max(0, imgs.indexOf(target))
+                  openLightbox(
+                    imgs
+                      .map((el) => ({
+                        src: el.getAttribute('src') || '',
+                        caption: el.getAttribute('alt') || undefined,
+                      }))
+                      .filter((i) => i.src),
+                    index,
+                  )
+                }}
+                className="h-auto w-full cursor-zoom-in rounded-2xl"
               />
               {caption ? (
                 <span className="mt-2 block text-center text-xs text-fg-muted md:text-sm">
