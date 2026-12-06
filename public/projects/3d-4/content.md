@@ -51,8 +51,6 @@ cover: img-cover-4.png
 
 ## Имущество
 
-![](/projects/3d-4/img-result-1.png)
-
 :::gallery
 ![6/6](/projects/3d-4/Image%20Policy/img-result-21.png)
 ![6/6](/projects/3d-4/Image%20Policy/img-result-22.png)
@@ -68,6 +66,8 @@ cover: img-cover-4.png
 ![6/6](/projects/3d-4/Image%20Policy/img-result-26.png)
 ![6/6](/projects/3d-4/Image%20Policy/img-result-27.png)
 :::
+
+![8@center](/projects/3d-4/img-result-1.png)
 
 ::::
 
