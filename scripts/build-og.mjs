@@ -10,9 +10,11 @@
  * - dist/404.html                     — SPA fallback (moved from package.json)
  */
 import fs from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
+import { marked } from 'marked'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PUBLIC_DIR = path.join(ROOT, 'public')
@@ -82,6 +84,36 @@ function resolveAsset(src, projectDir) {
   return src.startsWith('/')
     ? path.join(PUBLIC_DIR, src.slice(1))
     : path.join(projectDir, src)
+}
+
+/** Resolves a content.md asset reference to a public web path for prerendered HTML.
+ *  Prefers the optimized .webp twin when it exists (mirrors preferWebp in the app). */
+function resolveWebPath(src, projectId) {
+  if (!src || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(src)) return src
+  const rel = src.startsWith('/') ? src.slice(1) : `projects/${projectId}/${src}`
+  const webp = rel.replace(/\.(png|jpe?g|gif)$/i, '.webp')
+  return webp !== rel && existsSync(path.join(PUBLIC_DIR, webp)) ? `/${webp}` : `/${rel}`
+}
+
+/**
+ * Renders project markdown to plain HTML for prerendering: drops :::-directive
+ * fences (gallery markup is app-specific) and rewrites image srcs to web paths.
+ */
+function renderBodyHtml(body, projectId) {
+  const cleaned = body
+    .replace(/^[ \t]*:::.*$/gm, '')
+    .replace(/!\[([^\]]*)\]\(<?([^)>]+?)>?\)/g, (match, alt, dest) => {
+      const resolved = resolveWebPath(String(dest).trim(), projectId)
+      return `![${alt}](${resolved})`
+    })
+    .replace(
+      /(src|href)=(["'])([^"']+)\2/gi,
+      (match, attr, quote, url) =>
+        /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url) || url.startsWith('/')
+          ? match
+          : `${attr}=${quote}${resolveWebPath(url, projectId)}${quote}`,
+    )
+  return marked.parse(cleaned)
 }
 
 // ---------- HTML injection ----------
@@ -179,6 +211,7 @@ async function writeSiteOg(outFile) {
 const baseHtml = await fs.readFile(path.join(DIST_DIR, 'index.html'), 'utf8')
 const today = new Date().toISOString().slice(0, 10)
 const sitemapUrls = [{ loc: `${SITE_URL}/`, lastmod: today }]
+const navItems = []
 
 // Homepage preview card
 await writeSiteOg(path.join(DIST_DIR, 'og.jpg'))
@@ -254,6 +287,9 @@ for (const entry of await fs.readdir(PROJECTS_DIR, { withFileTypes: true })) {
     creditText: `${AUTHOR}, oriamio.space`,
   }
 
+  // Prerendered markdown body inside #root: crawlers see real content,
+  // React replaces it when the app mounts
+  const bodyHtml = renderBodyHtml(body, entry.name)
   const html = injectMeta(
     baseHtml,
     metaTags({
@@ -265,11 +301,44 @@ for (const entry of await fs.readdir(PROJECTS_DIR, { withFileTypes: true })) {
       type: 'article',
       extra: `\n    <meta property="article:author" content="${AUTHOR}" />\n    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
     }),
+  ).replace(
+    '<div id="root"></div>',
+    `<div id="root"><article class="mx-auto w-full max-w-5xl px-6 py-8">${bodyHtml}</article></div>`,
   )
   await fs.writeFile(path.join(distDir, 'index.html'), html)
   sitemapUrls.push({ loc: pageUrl, lastmod: mtime })
+  navItems.push({ title, url: pageUrl, description })
   pages++
 }
+
+// Homepage #root: intro text + crawlable links to every project page
+const homeHtml = `<main class="mx-auto w-full max-w-5xl px-6 py-8">
+  <h1>${esc(SITE_NAME)}</h1>
+  <p>${esc(SITE_DESCRIPTION)}</p>
+  <ul>
+${navItems
+  .map(
+    (item) =>
+      `    <li><a href="${item.url}">${esc(item.title)}</a> — ${esc(item.description)}</li>`,
+  )
+  .join('\n')}
+  </ul>
+</main>`
+await fs.writeFile(
+  path.join(DIST_DIR, 'index.html'),
+  baseHtml.replace('<div id="root"></div>', `<div id="root">${homeHtml}</div>`),
+)
+
+// llms.txt — summary for AI agents (llmstxt.org convention)
+const llms = `# ${SITE_NAME}
+
+> ${SITE_DESCRIPTION}. Сайт: ${SITE_URL}
+
+## Проекты
+
+${navItems.map((i) => `- [${i.title}](${i.url}) — ${i.description}`).join('\n')}
+`
+await fs.writeFile(path.join(DIST_DIR, 'llms.txt'), llms)
 
 // XML sitemap: homepage + every project page
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
