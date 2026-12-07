@@ -11,9 +11,8 @@ const aboutContent = {
   avatar: `${import.meta.env.BASE_URL}about/foto-avatar.webp`,
 }
 
-// TODO: подставь реальные контакты
 const contacts = [
-  { label: 'Email', value: 'hello@oriamio.work', href: 'mailto:hello@oriamio.work', icon: Mail },
+  { label: 'Email', value: 'olga.oriami@gmail.com', href: 'mailto:olga.oriami@gmail.com', icon: Mail },
   { label: 'Telegram', value: '@oriamio', href: 'https://t.me/oriamio', icon: Send },
 ]
 
