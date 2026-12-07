@@ -88,6 +88,7 @@ function ProjectPage() {
         <meta property="og:url" content={pageUrl} />
         <meta property="og:description" content={description} />
         <meta property="article:author" content={AUTHOR} />
+        <link rel="canonical" href={pageUrl} />
         {ogImageUrl ? <meta property="og:image" content={ogImageUrl} /> : null}
         {ogImageUrl ? <meta property="og:image:width" content="1200" /> : null}
         {ogImageUrl ? <meta property="og:image:height" content="630" /> : null}

@@ -91,6 +91,7 @@ const esc = (s) =>
 const escAttr = (s) => esc(s).replace(/"/g, '&quot;')
 
 function metaTags({ title, docTitle, description, url, image, type, extra = '' }) {
+  const canonical = `\n    <link rel="canonical" href="${escAttr(url)}" />`
   const imageTags = image
     ? `
     <meta property="og:image" content="${escAttr(image)}" />
@@ -106,7 +107,7 @@ function metaTags({ title, docTitle, description, url, image, type, extra = '' }
     <meta property="og:title" content="${escAttr(title)}" />
     <meta property="og:description" content="${escAttr(description)}" />
     <meta property="og:url" content="${escAttr(url)}" />
-    <meta property="og:locale" content="ru_RU" />${imageTags}${extra}
+    <meta property="og:locale" content="ru_RU" />${imageTags}${extra}${canonical}
     <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}" />
     <meta name="twitter:title" content="${escAttr(title)}" />
     <meta name="twitter:description" content="${escAttr(description)}" />${
@@ -124,6 +125,7 @@ function injectMeta(baseHtml, tags) {
         !/name="(description|author)"/.test(line) &&
         !/property="og:/.test(line) &&
         !/property="article:/.test(line) &&
+        !/rel="canonical"/.test(line) &&
         !/name="twitter:/.test(line),
     )
     .join('\n')
@@ -175,10 +177,26 @@ async function writeSiteOg(outFile) {
 // ---------- main ----------
 
 const baseHtml = await fs.readFile(path.join(DIST_DIR, 'index.html'), 'utf8')
+const today = new Date().toISOString().slice(0, 10)
+const sitemapUrls = [{ loc: `${SITE_URL}/`, lastmod: today }]
 
 // Homepage preview card
 await writeSiteOg(path.join(DIST_DIR, 'og.jpg'))
 console.log('  og.jpg — карточка сайта')
+
+// Icons derived from the favicon: apple-touch-icon + PWA manifest icons
+const favicon = path.join(PUBLIC_DIR, 'favicon.png')
+for (const [name, size] of [
+  ['apple-touch-icon.png', 180],
+  ['icon-192.png', 192],
+  ['icon-512.png', 512],
+]) {
+  await sharp(favicon)
+    .resize(size, size, { fit: 'cover', kernel: 'lanczos3' })
+    .png()
+    .toFile(path.join(DIST_DIR, name))
+}
+console.log('  icons: apple-touch-icon, icon-192, icon-512')
 
 let pages = 0
 const failures = []
@@ -187,9 +205,11 @@ for (const entry of await fs.readdir(PROJECTS_DIR, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue
   const projectDir = path.join(PROJECTS_DIR, entry.name)
 
-  let raw
+  let raw, mtime
   try {
-    raw = await fs.readFile(path.join(projectDir, 'content.md'), 'utf8')
+    const contentPath = path.join(projectDir, 'content.md')
+    raw = await fs.readFile(contentPath, 'utf8')
+    mtime = (await fs.stat(contentPath)).mtime.toISOString().slice(0, 10)
   } catch {
     continue // no content.md — not a project page
   }
@@ -247,8 +267,22 @@ for (const entry of await fs.readdir(PROJECTS_DIR, { withFileTypes: true })) {
     }),
   )
   await fs.writeFile(path.join(distDir, 'index.html'), html)
+  sitemapUrls.push({ loc: pageUrl, lastmod: mtime })
   pages++
 }
+
+// XML sitemap: homepage + every project page
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls
+  .map(
+    (u) =>
+      `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n  </url>`,
+  )
+  .join('\n')}
+</urlset>
+`
+await fs.writeFile(path.join(DIST_DIR, 'sitemap.xml'), sitemap)
 
 // SPA fallback for unknown routes
 await fs.copyFile(

@@ -1,0 +1,8 @@
+/* TEAM */
+Name: Olya Baranova
+Role: Graphic & 3D designer, design systems
+Site: https://oriamio.space
+
+/* SITE */
+Built with: React, Vite, Tailwind CSS
+Hosted on: GitHub Pages

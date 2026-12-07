@@ -11,6 +11,7 @@ function App() {
       <Helmet>
         <title>Портфолио</title>
         <meta name="description" content="Портфолио дизайнера" />
+        <link rel="canonical" href="https://oriamio.space/" />
       </Helmet>
       <Routes>
         <Route path="/" element={<Layout />}>
