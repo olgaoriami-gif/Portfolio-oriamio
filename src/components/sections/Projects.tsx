@@ -8,6 +8,7 @@ import ProjectCard from '@/components/ui/ProjectCard'
 import ExpandedProject from '@/components/ui/ExpandedProject'
 import { portfolioItems, type PortfolioItem } from '@/lib/portfolioData'
 import { isDraft } from '@/lib/drafts'
+import { isLightboxOpen } from '@/lib/lightboxStore'
 import { projectRank, projectSpan } from '@/lib/projectOrder'
 import {
   fetchProjectContent,
@@ -73,7 +74,8 @@ function Projects() {
     const prevOverflow = document.documentElement.style.overflow
     document.documentElement.style.overflow = 'hidden'
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setExpandedId(null)
+      // Escape inside the lightbox closes it, not the expanded project
+      if (event.key === 'Escape' && !isLightboxOpen()) setExpandedId(null)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {

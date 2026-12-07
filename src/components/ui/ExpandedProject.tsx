@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import ProjectContent from './ProjectContent'
 import { useProjectContent } from '@/lib/projectContent'
+import { openLightbox, isLightboxOpen } from '@/lib/lightboxStore'
 
 type ExpandedProjectProps = {
   id?: string
@@ -36,7 +37,9 @@ function ExpandedProject({
       if (
         containerRef.current &&
         !containerRef.current.contains(event.target as Node) &&
-        !(event.target as Element).closest('[data-preview-bar]')
+        !(event.target as Element).closest('[data-preview-bar]') &&
+        // clicks inside the lightbox overlay must not close the card
+        !isLightboxOpen()
       ) {
         onCloseRef.current()
       }
@@ -58,16 +61,17 @@ function ExpandedProject({
       animate={{ opacity: 1, height: 'auto' }}
       exit={{ opacity: 0, height: 0 }}
       transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="overflow-hidden rounded-2xl"
+      className="overflow-hidden rounded-xl md:rounded-2xl"
       style={{ ...style, backgroundColor: bgColor || 'var(--color-bg-card)', minHeight: 'calc(100vh - 64px)' }}
     >
       {/* Cover image */}
-      <div className="relative w-full overflow-hidden rounded-2xl">
+      <div className="relative w-full overflow-hidden rounded-xl md:rounded-2xl">
         {image ? (
           <img
             src={image}
             alt={title}
-            className="h-auto w-full"
+            onClick={() => openLightbox([{ src: image, caption: title }])}
+            className="h-auto w-full cursor-zoom-in"
           />
         ) : (
           <div className="h-16 w-full" />

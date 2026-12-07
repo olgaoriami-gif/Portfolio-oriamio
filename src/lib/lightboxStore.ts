@@ -46,6 +46,10 @@ export function prevLightboxImage() {
   })
 }
 
+export function isLightboxOpen() {
+  return state.images.length > 0
+}
+
 export function useLightboxState(): LightboxState {
   return useSyncExternalStore(subscribe, () => state)
 }
