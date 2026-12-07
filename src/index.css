@@ -200,8 +200,8 @@
 .project-content hr { height: calc(var(--sp-m, var(--sp, 15) * 0.5) * 0.25rem); }
 
 /* `---` is an exact spacer: margins of neighboring items and the
-   parent's edge padding (py-6 / md:py-10 — keep --pc-py in sync) fold in */
-.project-content { --pc-py: 1.5rem; }
+   parent's edge padding (py-4 / md:py-10 — keep --pc-py in sync) fold in */
+.project-content { --pc-py: 1rem; }
 .project-content > *:has(+ hr) { margin-bottom: 0; }
 .project-content > hr + * { margin-top: 0; }
 .project-content > hr:first-child { margin-top: calc(-1 * var(--pc-py)); }
@@ -221,6 +221,14 @@
 @media (max-width: 767.98px) {
   .pc-pad { --pp-scale: 0.5; }
   .gallery-12 > * { grid-column: var(--gc-m, 1 / -1) !important; }
+
+  /* Tighter wrapper on small screens: 16px → 12px radius and padding */
+  .project-content-wrapper {
+    border-radius: 0.75rem;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+  .project-content-wrapper .gallery-grid { gap: 0.75rem; }
 
   /* Word hyphenation on narrow screens (lang="ru" drives the rules);
      limit-chars avoids silly 1–2 letter splits where supported */

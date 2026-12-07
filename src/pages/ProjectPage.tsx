@@ -108,7 +108,7 @@ function ProjectPage() {
         </div>
 
         <div
-          className="overflow-hidden rounded-2xl"
+          className="overflow-hidden rounded-xl md:rounded-2xl"
           style={{ backgroundColor: project.bgColor || 'var(--color-bg-card)' }}
         >
           {cover ? (
@@ -119,7 +119,7 @@ function ProjectPage() {
               className="h-auto w-full cursor-zoom-in"
             />
           ) : null}
-          <div className="py-6 md:py-10">
+          <div className="py-4 md:py-10">
             {content ? (
               <ProjectContent markdown={content} />
             ) : (

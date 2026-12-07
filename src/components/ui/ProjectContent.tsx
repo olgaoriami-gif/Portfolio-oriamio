@@ -190,7 +190,7 @@ function remarkDirectiveLayout() {
         if (attributes.align) style.textAlign = attributes.align
       } else if (name === 'aside') {
         const position = attributes.position === 'right' ? 'md:ml-auto' : 'md:mr-auto'
-        className += ` max-w-md rounded-2xl bg-bg-card p-6 ${position}`
+        className += ` max-w-md rounded-xl bg-bg-card p-4 md:rounded-2xl md:p-6 ${position}`
       }
 
       const data = ((node as unknown as { data?: Record<string, unknown> }).data ??= {})
@@ -327,7 +327,7 @@ function ProjectContent({ markdown }: ProjectContentProps) {
             const { span, start, mobile } = parseImageAlt(alt)
             return (
               <div
-                className="my-6 overflow-hidden rounded-2xl"
+                className="my-6 overflow-hidden rounded-xl md:rounded-2xl"
                 style={{
                   gridColumn: gridColumnFor(span, start),
                   ...(mobile ? { '--gc-m': `span ${mobile}` } : {}),
@@ -378,7 +378,7 @@ function ProjectContent({ markdown }: ProjectContentProps) {
                     index,
                   )
                 }}
-                className="h-auto w-full cursor-zoom-in rounded-2xl"
+                className="h-auto w-full cursor-zoom-in rounded-xl md:rounded-2xl"
               />
               {caption ? (
                 <span className="mt-2 block text-center text-xs text-fg-muted md:text-sm">
@@ -396,7 +396,7 @@ function ProjectContent({ markdown }: ProjectContentProps) {
             loop
             playsInline
             controls={controls ?? false}
-            className={cn('my-6 w-full rounded-2xl', className)}
+            className={cn('my-6 w-full rounded-xl md:rounded-2xl', className)}
             data-media
             style={{ gridColumn: 'span var(--g-span, 1)', ...style }}
           >
