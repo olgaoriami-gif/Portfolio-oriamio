@@ -95,7 +95,7 @@ function AboutModal() {
                   initial={{ opacity: 0, y: 24, scale: 0.94 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-                  className="w-full max-w-[180px] [perspective:900px]"
+                  className="w-full max-w-[126px] [perspective:900px] md:max-w-[180px]"
                   onMouseMove={handleAvatarMove}
                   onMouseLeave={resetAvatarTilt}
                 >
