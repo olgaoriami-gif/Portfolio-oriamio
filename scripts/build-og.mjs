@@ -60,6 +60,22 @@ const firstImageSrc = (body) =>
 
 const firstHeading = (body) => body.match(/^#\s+(.+)$/m)?.[1]?.trim()
 
+// Mirrors normalizeCategory in src/lib/projectContent.ts
+const CATEGORY_LABELS = {
+  '2d': '2D',
+  '3d': '3D',
+  'design-system': 'Дизайн-системы',
+}
+function normalizeCategory(value) {
+  const v = (value ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, '-')
+  if (v === '2d' || v === '3d' || v === 'design-system') return v
+  if (v === 'ds' || v === 'designsystem') return 'design-system'
+  return undefined
+}
+
 /** Resolves an asset reference from content.md to a file under public/ */
 function resolveAsset(src, projectDir) {
   if (!src || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(src)) return undefined
@@ -74,7 +90,7 @@ const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const escAttr = (s) => esc(s).replace(/"/g, '&quot;')
 
-function metaTags({ title, description, url, image, type, extra = '' }) {
+function metaTags({ title, docTitle, description, url, image, type, extra = '' }) {
   const imageTags = image
     ? `
     <meta property="og:image" content="${escAttr(image)}" />
@@ -82,7 +98,7 @@ function metaTags({ title, description, url, image, type, extra = '' }) {
     <meta property="og:image:height" content="${OG_HEIGHT}" />
     <meta property="og:image:alt" content="${escAttr(title)}" />`
     : ''
-  return `    <title>${esc(title)}</title>
+  return `    <title>${esc(docTitle ?? title)}</title>
     <meta name="description" content="${escAttr(description)}" />
     <meta name="author" content="${AUTHOR}" />
     <meta property="og:type" content="${type}" />
@@ -184,6 +200,11 @@ for (const entry of await fs.readdir(PROJECTS_DIR, { withFileTypes: true })) {
   const title = attrs.title || firstHeading(body) || entry.name
   const cover = attrs.cover || firstImageSrc(body)
   const pageUrl = `${SITE_URL}/projects/${entry.name}`
+  // "3D · 2023-25" — короткая подпись без дублирования названия проекта
+  const description =
+    [CATEGORY_LABELS[normalizeCategory(attrs.category)], attrs.year]
+      .filter(Boolean)
+      .join(' · ') || 'Проект'
 
   // Preview image from the project cover (1200×630)
   const distDir = path.join(DIST_DIR, 'projects', entry.name)
@@ -216,8 +237,9 @@ for (const entry of await fs.readdir(PROJECTS_DIR, { withFileTypes: true })) {
   const html = injectMeta(
     baseHtml,
     metaTags({
-      title: `${title} — Портфолио`,
-      description: `Проект ${title} — портфолио Оли Барановой`,
+      title,
+      docTitle: `${title} — Портфолио`,
+      description,
       url: pageUrl,
       image,
       type: 'article',

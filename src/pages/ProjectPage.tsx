@@ -45,6 +45,15 @@ function ProjectPage() {
   const cover = parsed?.meta.cover ?? project.image
   const category = parsed?.meta.category ?? project.category ?? ''
 
+  const CATEGORY_LABELS: Record<string, string> = {
+    '2d': '2D',
+    '3d': '3D',
+    'design-system': 'Дизайн-системы',
+  }
+  const year = parsed?.meta.year ?? project.year?.toString()
+  const description =
+    [CATEGORY_LABELS[category], year].filter(Boolean).join(' · ') || 'Проект'
+
   const SITE_URL = 'https://oriamio.space'
   const AUTHOR = 'Olya Baranova'
   const pageUrl = `${SITE_URL}/projects/${project.id}`
@@ -73,11 +82,11 @@ function ProjectPage() {
     <>
       <Helmet>
         <title>{title} — Портфолио</title>
-        <meta name="description" content={`Проект ${title}`} />
+        <meta name="description" content={description} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={title} />
         <meta property="og:url" content={pageUrl} />
-        <meta property="og:description" content={`Проект ${title} — портфолио Оли Барановой`} />
+        <meta property="og:description" content={description} />
         <meta property="article:author" content={AUTHOR} />
         {ogImageUrl ? <meta property="og:image" content={ogImageUrl} /> : null}
         {ogImageUrl ? <meta property="og:image:width" content="1200" /> : null}
