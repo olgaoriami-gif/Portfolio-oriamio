@@ -7,7 +7,7 @@ cover: img-cover-11.png
 
 # Мой_Сервис Медицина
 
-Описание проекта.
+Все медицинские услуги в одном месте: запись к врачу, быстрые онлайн-консультации или организация комплексного лечения и восстановления в клинике.
 
 <video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-11/%E2%80%94fin-2x_3.mp4" type="video/mp4" />

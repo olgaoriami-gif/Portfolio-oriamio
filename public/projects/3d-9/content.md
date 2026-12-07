@@ -7,7 +7,7 @@ cover: img-cover-9.png
 
 # Мой_сервис Дом
 
-Описание проекта.
+Все бытовые услуги в одном месте: видеосвязь с электриком или сантехником, сопровождение ремонтных работ, стирка или уборка — и даже садоводство.
 
 <video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-9/-fin-dom_1.mp4" type="video/mp4" />

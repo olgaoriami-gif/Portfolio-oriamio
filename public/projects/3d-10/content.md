@@ -7,7 +7,7 @@ cover: img-cover-10.png
 
 # Мой_Сервис Авто
 
-Описание проекта.
+Все автоуслуги в одном месте: видеосвязь с автомехаником, эвакуатор, сопровождение ремонта, сезонное обслуживание и помощь при покупке или продаже машины.
 
 <video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-10/auto-fin%202_3.mp4" type="video/mp4" />
