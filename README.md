@@ -62,7 +62,7 @@ public/projects/{id}/
 ```ts
 {
   type: 'project',
-  id: '3d-1',
+  id: '3d-discount-email',
   category: '3d',            // необязательно — есть в frontmatter
 }
 ```
@@ -76,9 +76,9 @@ public/projects/{id}/
 одна строка = `<id> [span]`:
 
 ```text
-3d-4 12
-ds-1 6
-2d-2      ← без span — дефолт 6 колонок
+3d-insurance-covers 12
+ds-rgs 6
+2d-yandex-taxi      ← без span — дефолт 6 колонок
 ```
 
 - Порядок строк = порядок карточек; перестановка — перенос строки.
@@ -120,10 +120,10 @@ cover: img-cover.png
 Сам фильтр живёт в шапке сайта (на десктопе; на мобильном — в меню).
 
 `cover` можно писать относительно папки проекта (`img-cover.png`),
-абсолютно (`/projects/3d-1/img-cover.png`) или ссылкой (`https://...`).
+абсолютно (`/projects/3d-discount-email/img-cover.png`) или ссылкой (`https://...`).
 
 Пути к картинкам в теле markdown тоже резолвятся относительно папки
-проекта: `![](result-1.jpg)` ≡ `![](/projects/3d-1/result-1.jpg)`.
+проекта: `![](result-1.jpg)` ≡ `![](/projects/3d-discount-email/result-1.jpg)`.
 Имя файла может быть любым — ограничений нет.
 
 ### Markdown-контент (content.md)
@@ -137,12 +137,12 @@ cover: img-cover.png
 
 ## Процесс
 
-![Подпись к картинке](/projects/3d-1/process.jpg)
+![Подпись к картинке](/projects/3d-discount-email/process.jpg)
 
 ## Результат
 
-![](/projects/3d-1/result-1.jpg)
-![](/projects/3d-1/result-2.jpg)
+![](/projects/3d-discount-email/result-1.jpg)
+![](/projects/3d-discount-email/result-2.jpg)
 
 ---
 

@@ -146,8 +146,8 @@
 }
 
 .project-content-wrapper {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1rem;
   overflow-x: auto;
   border-radius: 1rem;
@@ -158,6 +158,8 @@
 
 .project-content-wrapper > * {
   margin: 0;
+  grid-column: 1 / -1;
+  min-width: 0;
 }
 
 .project-content-wrapper .gallery-grid {
@@ -246,5 +248,11 @@
   /* Project content: direct text children default to a centered 8-col span */
   .project-content > :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, pre, hr, table) {
     grid-column: 3 / span 8;
+  }
+
+  /* Text inside :::wrapper cards: 10-col measure, flush left —
+     a narrower centered column looks odd inside the padded card */
+  .project-content-wrapper > :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, pre, hr, table) {
+    grid-column: 1 / span 10;
   }
 }

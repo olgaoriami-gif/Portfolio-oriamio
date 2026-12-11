@@ -391,6 +391,18 @@ function ProjectContent({ markdown }: ProjectContentProps) {
         video: ({ children, className, controls, style, ...props }) => (
           <video
             {...props}
+            ref={(el) => {
+              // React applies `muted` as a property after mount — too late for
+              // the autoplay check, so browsers block it. Force it up front
+              // and retry once the source is ready (Safari races otherwise).
+              if (!el || el.dataset.autoplayBound) return
+              el.dataset.autoplayBound = '1'
+              el.defaultMuted = true
+              el.muted = true
+              const tryPlay = () => el.play().catch(() => {})
+              tryPlay()
+              el.addEventListener('canplay', tryPlay, { once: true })
+            }}
             autoPlay
             muted
             loop

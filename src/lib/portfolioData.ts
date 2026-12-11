@@ -19,25 +19,29 @@ export type PortfolioItem = {
 
 export const portfolioItems: PortfolioItem[] = [
   // ── 3D ──────────────────────────────────────────────
-  { type: 'project', id: '3d-1', category: '3d' },
-  { type: 'project', id: '3d-2', category: '3d' },
-  { type: 'project', id: '3d-3', category: '3d' },
-  { type: 'project', id: '3d-4', category: '3d' },
-  { type: 'project', id: '3d-5', category: '3d' },
-  { type: 'project', id: '3d-6', category: '3d' },
-  { type: 'project', id: '3d-7', category: '3d' },
-  { type: 'project', id: '3d-8', category: '3d' },
-  { type: 'project', id: '3d-9', category: '3d' },
-  { type: 'project', id: '3d-10', category: '3d' },
-  { type: 'project', id: '3d-11', category: '3d' },
-  { type: 'project', id: '3d-12', category: '3d' },
+  { type: 'project', id: '3d-discount-email', category: '3d' },
+  { type: 'project', id: '3d-lk-illustrations', category: '3d' },
+  { type: 'project', id: '3d-success', category: '3d' },
+  { type: 'project', id: '3d-insurance-covers', category: '3d' },
+  { type: 'project', id: '3d-dark-story', category: '3d' },
+  { type: 'project', id: '3d-offices-agents', category: '3d' },
+  { type: 'project', id: '3d-boon', category: '3d' },
+  { type: 'project', id: '3d-double-trouble', category: '3d' },
+  { type: 'project', id: '3d-ms-dom', category: '3d' },
+  { type: 'project', id: '3d-ms-avto', category: '3d' },
+  { type: 'project', id: '3d-ms-med', category: '3d' },
+  { type: 'project', id: '3d-okko-party', category: '3d' },
 
   // ── 2D ──────────────────────────────────────────────
-  { type: 'project', id: '2d-1', category: '2d' },
-  { type: 'project', id: '2d-2', category: '2d' },
-  { type: 'project', id: '2d-3', category: '2d' },
+  { type: 'project', id: '2d-podcast', category: '2d' },
+  { type: 'project', id: '2d-yandex-taxi', category: '2d' },
+  { type: 'project', id: '2d-lamoda-error', category: '2d' },
+  { type: 'project', id: '2d-ozon-doubleb', category: '2d' },
+  { type: 'project', id: '2d-ozon-black-friday', category: '2d' },
+  { type: 'project', id: '2d-cosmo-wow', category: '2d' },
+  { type: 'project', id: '2d-yandex-music', category: '2d' },
 
   // ── Design System ───────────────────────────────────
-  { type: 'project', id: 'ds-1', category: 'design-system' },
-  { type: 'project', id: 'ds-2', category: 'design-system' },
+  { type: 'project', id: 'ds-rgs', category: 'design-system' },
+  { type: 'project', id: 'ds-rgs-icons', category: 'design-system' },
 ]

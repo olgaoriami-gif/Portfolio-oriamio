@@ -15,7 +15,7 @@ import sharp from 'sharp'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PUBLIC_DIR = path.join(ROOT, 'public')
 const MAX_WIDTH = 2800
-const QUALITY = 82
+const QUALITY = 90
 const SOURCE_EXT = /\.(png|jpe?g|gif)$/i
 
 async function* walk(dir) {
@@ -56,7 +56,7 @@ for await (const file of walk(PUBLIC_DIR)) {
     await sharp(file, { animated: true })
       .rotate()
       .resize({ width: MAX_WIDTH, withoutEnlargement: true })
-      .webp({ quality: QUALITY })
+      .webp({ quality: QUALITY, smartSubsample: true, effort: 5 })
       .toFile(webpPath)
     const { size: webpSize } = await fs.stat(webpPath)
     converted++
