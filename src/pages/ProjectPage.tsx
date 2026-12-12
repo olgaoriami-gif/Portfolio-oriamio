@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 
 import ProjectContent from '@/components/ui/ProjectContent'
+import ShareButton from '@/components/ui/ShareButton'
 import { portfolioItems } from '@/lib/portfolioData'
 import { isDraft } from '@/lib/drafts'
 import { projectContentFile, useProjectContent } from '@/lib/projectContent'
@@ -9,15 +10,22 @@ import { openLightbox } from '@/lib/lightboxStore'
 
 type ProjectNavigationProps = {
   category: string
+  url: string
 }
 
-function ProjectNavigation({ category }: ProjectNavigationProps) {
+function ProjectNavigation({ category, url }: ProjectNavigationProps) {
   return (
     <div className="flex items-center justify-between gap-4 text-sm text-fg-muted">
       <Link to="/" className="transition-colors hover:text-fg">
         ← Все проекты
       </Link>
-      <span>{category}</span>
+      <div className="flex items-center gap-4">
+        <span>{category}</span>
+        <ShareButton
+          url={url}
+          className="flex items-center gap-1.5 text-xs transition-colors hover:text-fg"
+        />
+      </div>
     </div>
   )
 }
@@ -104,7 +112,7 @@ function ProjectPage() {
 
       <article className="mx-auto w-full px-6 py-8 md:py-12">
         <div className="mb-6">
-          <ProjectNavigation category={category} />
+          <ProjectNavigation category={category} url={pageUrl} />
         </div>
 
         <div
@@ -129,7 +137,7 @@ function ProjectPage() {
         </div>
 
         <div className="mt-6">
-          <ProjectNavigation category={category} />
+          <ProjectNavigation category={category} url={pageUrl} />
         </div>
       </article>
     </>

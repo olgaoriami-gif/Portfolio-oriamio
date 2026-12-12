@@ -6,6 +6,7 @@ import { ExternalLink, X } from 'lucide-react'
 import { type Category } from '@/components/ui/CategorySwitcher'
 import ProjectCard from '@/components/ui/ProjectCard'
 import ExpandedProject from '@/components/ui/ExpandedProject'
+import ShareButton from '@/components/ui/ShareButton'
 import { portfolioItems, type PortfolioItem } from '@/lib/portfolioData'
 import { isDraft } from '@/lib/drafts'
 import { isLightboxOpen } from '@/lib/lightboxStore'
@@ -201,11 +202,21 @@ function Projects() {
                 href={`${import.meta.env.BASE_URL}projects/${activeProject.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-8 items-center gap-1.5 rounded-full bg-black/30 px-3 text-xs text-[var(--color-static-white)] backdrop-blur-sm transition-colors hover:bg-black/50"
+                className="group flex h-8 items-center rounded-full bg-black/30 px-2.5 text-xs text-[var(--color-static-white)] backdrop-blur-sm transition-colors hover:bg-black/50"
               >
                 <ExternalLink size={14} />
-                Открыть отдельно
+                <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:ml-1.5 group-hover:max-w-40 group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-40 group-focus-visible:opacity-100">
+                  Открыть отдельно
+                </span>
               </a>
+              <ShareButton
+                expandOnHover
+                url={new URL(
+                  `${import.meta.env.BASE_URL}projects/${activeProject.id}`,
+                  window.location.origin,
+                ).toString()}
+                className="group flex h-8 items-center rounded-full bg-black/30 px-2.5 text-xs text-[var(--color-static-white)] backdrop-blur-sm transition-colors hover:bg-black/50"
+              />
               <button
                 type="button"
                 onClick={() => setExpandedId(null)}
