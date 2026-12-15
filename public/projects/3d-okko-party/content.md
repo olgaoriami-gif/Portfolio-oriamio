@@ -16,17 +16,25 @@ cover: img-cover-12.png
 </video>
 
 :::gallery{cols=3}
+
 ![12](/projects/3d-okko-party/LENTA%20TRAILER.png)
+
 ![4](/projects/3d-okko-party/Step%202.png)
+
 ![4](/projects/3d-okko-party/Step%203.png)
+
 ![4](/projects/3d-okko-party/Step%204.png)
+
 <video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-okko-party/Dino_1.mp4" type="video/mp4" />
 </video>
+
 <video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-okko-party/Dly%20narezki%202_2_1.mp4" type="video/mp4" />
 </video>
+
 ![4](/projects/3d-okko-party/Camera.gif)
+
 :::
 
 <video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
