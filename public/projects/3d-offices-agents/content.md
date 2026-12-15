@@ -1,6 +1,6 @@
 ---
 title: Офисы & Агенты
-year:
+year: 2025
 category: 3d
 cover: img-cover-6.png
 ---
