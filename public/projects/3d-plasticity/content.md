@@ -13,16 +13,16 @@ cover: img-cover-3d-plasticity.png
 ## Braun Phono Transistor-Radio 'TP1'
 
 :::gallery
-![6](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio 'TP1'-1.png>)
-![6](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio 'TP1'-5.png>)
-![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio 'TP1'-2.png>)
-![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio 'TP1'-3.png>)
-![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio 'TP1'-6.png>)
-![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio 'TP1'-7.png>)
-![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio 'TP1'-8.png>)
-![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio 'TP1'-9.png>)
-![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio 'TP1'-10.png>)
-![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio 'TP1'-11.png>)
+![6](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio TP1-1.png>)
+![6](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio TP1-5.png>)
+![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio TP1-2.png>)
+![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio TP1-3.png>)
+![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio TP1-6.png>)
+![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio TP1-7.png>)
+![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio TP1-8.png>)
+![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio TP1-9.png>)
+![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio TP1-10.png>)
+![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio TP1-11.png>)
 :::
 
 <iframe src="https://share.plasticity.xyz/r/KtUzRp34uRj6A1l-BAU6k_i8Ygaj6dzSFizQi4Zaizc" title="Plasticity — интерактивная 3D-модель" style="display:block;width:100%;min-height:700px;border:0;border-radius:12px" loading="lazy" allowfullscreen></iframe>
