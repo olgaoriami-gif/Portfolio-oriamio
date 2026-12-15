@@ -18,7 +18,7 @@ cover: img-cover-2d-7.png
 ![3](</projects/2d-yandex-music/Camila Cabello 1x1-1.png>)
 ![3](</projects/2d-yandex-music/Post Malone 1x1-1.png>)
 ![3](</projects/2d-yandex-music/Maruv 1x1-1.png>)
-![3](</projects/2d-yandex-music/Dynoro & Gigi D'Agostino 1x1-1.png>)
+![3](</projects/2d-yandex-music/Dynoro & Gigi DAgostino 1x1-1.png>)
 ![3](</projects/2d-yandex-music/Thirty Seconds to Mars 1x1-1.png>)
 :::
 
