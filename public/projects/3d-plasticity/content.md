@@ -25,4 +25,4 @@ cover: img-cover-3d-plasticity.png
 ![12](</projects/3d-plasticity/Image- Braun Phono Transistor-Radio TP1-11.png>)
 :::
 
-<iframe src="https://share.plasticity.xyz/r/KtUzRp34uRj6A1l-BAU6k_i8Ygaj6dzSFizQi4Zaizc" title="Plasticity — интерактивная 3D-модель" style="display:block;width:100%;min-height:700px;border:0;border-radius:12px" loading="lazy" allowfullscreen></iframe>
+<iframe src="https://share.plasticity.xyz/r/KtUzRp34uRj6A1l-BAU6k_i8Ygaj6dzSFizQi4Zaizc" title="Plasticity — интерактивная 3D-модель" style="display:block;width:100%;height:70vh;height:clamp(320px,70svh,700px);border:0;border-radius:12px" loading="lazy" allowfullscreen></iframe>
