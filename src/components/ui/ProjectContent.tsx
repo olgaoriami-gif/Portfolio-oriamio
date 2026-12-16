@@ -459,7 +459,7 @@ function ProjectContent({ markdown }: ProjectContentProps) {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-accent underline hover:text-accent-hover"
+            className="text-accent underline decoration-wavy hover:text-accent-hover"
           >
             {children}
           </a>
