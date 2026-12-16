@@ -41,6 +41,7 @@ export const portfolioItems: PortfolioItem[] = [
   { type: 'project', id: '2d-ozon-black-friday', category: '2d' },
   { type: 'project', id: '2d-cosmo-wow', category: '2d' },
   { type: 'project', id: '2d-yandex-music', category: '2d' },
+  { type: 'project', id: '2d-yandex-kids', category: '2d' },
 
   // ── Design System ───────────────────────────────────
   { type: 'project', id: 'ds-rgs', category: 'design-system' },
