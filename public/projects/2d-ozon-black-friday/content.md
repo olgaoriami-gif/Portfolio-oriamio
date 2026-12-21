@@ -10,11 +10,11 @@ cover: img-cover-2d-5.png
 Рекламная кампания Ozon к чёрной пятнице — «Цены уменьшаются, чтобы вам понравиться». Для кампании были придуманы персонажи, которые жили в плакатах, наружной рекламе, баннерах и в приложении. Проект мы делали с прекрасным [Ваней Казуковым](https://vanyakazukov.com).
 
 :::gallery{cols=2}
-<video autoplay muted loop playsinline>
+<video data-span="6" autoplay muted loop playsinline>
   <source src="/projects/2d-ozon-black-friday/GDpgufId.mp4" type="video/mp4" />
 </video>
 
-<video autoplay muted loop playsinline>
+<video data-span="6" autoplay muted loop playsinline>
   <source src="/projects/2d-ozon-black-friday/s2zIFoN5.mp4" type="video/mp4" />
 </video>
 :::
@@ -37,6 +37,6 @@ cover: img-cover-2d-5.png
 ![12](/projects/2d-ozon-black-friday/7U-TdWKQ.png)
 :::
 
-<video autoplay muted loop playsinline>
+<video data-span="12" autoplay muted loop playsinline>
   <source src="/projects/2d-ozon-black-friday/10_2.mp4" type="video/mp4" />
 </video>

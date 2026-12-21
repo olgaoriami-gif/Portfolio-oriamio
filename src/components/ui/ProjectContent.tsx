@@ -60,6 +60,18 @@ function gridColumnFor(span?: number, start?: number): string {
   return start ? `${start} / span ${span}` : `span ${span}`
 }
 
+/** Parses video data-span: "8", "8@center", "8@c", "8@3" — same @-syntax as image alts */
+function parseVideoSpan(value: unknown): { span?: number; start?: number } {
+  const m = String(value ?? '').match(/^([1-9]|1[0-2])(?:@(center|c|[1-9]|1[0-3]))?$/)
+  if (!m) return {}
+  const span = Number(m[1])
+  if (!m[2]) return { span }
+  return {
+    span,
+    start: m[2] === 'center' || m[2] === 'c' ? Math.floor((12 - span) / 2) + 1 : Number(m[2]),
+  }
+}
+
 type MediaCell = { item: HTMLElement; cell: HTMLElement; media: HTMLElement }
 
 /** Finds the media cell inside a grid item (img/video or its [data-media] wrapper) */
@@ -191,6 +203,20 @@ function remarkDirectiveLayout() {
       } else if (name === 'aside') {
         const position = attributes.position === 'right' ? 'md:ml-auto' : 'md:mr-auto'
         className += ` max-w-md rounded-xl bg-bg-card p-4 md:rounded-2xl md:p-6 ${position}`
+      } else if (name === 'grid') {
+        const cols = Math.min(parseInt(attributes.cols || '1', 10) || 1, 6)
+        const hasPad = applyPadding(attributes, style)
+        if (attributes.align) style.textAlign = attributes.align
+        style['--g-span'] = String(Math.max(1, Math.floor(12 / cols)))
+        className = `gallery-grid gallery-12 my-6 w-full${hasPad ? ' pc-pad' : ''}`
+      }
+
+      // {span="N/M@center"} — width the block takes on the parent 12-col grid
+      // (same spec as image alts); M is the mobile span via --gc-m
+      const outer = parseImageAlt(attributes.span)
+      if (outer.span) {
+        style['grid-column'] = gridColumnFor(outer.span, outer.start)
+        if (outer.mobile) style['--gc-m'] = `span ${outer.mobile}`
       }
 
       const data = ((node as unknown as { data?: Record<string, unknown> }).data ??= {})
@@ -220,10 +246,12 @@ function remarkDirectiveLayout() {
  * - > blockquotes
  * - `inline code` and code blocks
  * - --- invisible spacer (15 spacing units = 60px, halves on mobile); --- (N) on its own line — custom size in spacing units; --- (N/M) sets the mobile size; --- (Npx) literal value, no scaling
- * - :::gallery{cols=3 height=4 padding=4 pt=4 pb=8 align="center"}...::: — 12-col image grid; cols sets the default span (12/cols), ![N] overrides per image; height sets fixed row height in column units (default: height of the widest item per row); optional padding/alignment
+ * - :::gallery{cols=3 height=4 padding=4 pt=4 pb=8 align="center"}...::: — 12-col image grid; cols sets the default span (12/cols), ![N] overrides per image; <video data-span="N" data-span-m="M"> overrides per video (@center/@c/@N start-line suffixes work like on images); height sets fixed row height in column units (default: height of the widest item per row); optional padding/alignment
  * - :::two-columns{padding=4 pt=4 pb=8 align="justify"}...::: — two-column layout with optional side/top/bottom padding and text alignment
  * - :::one-columns{padding=4 pt=4 pb=8 align="center"}...::: — single text column with optional side/top/bottom padding and alignment
  * - :::aside{position="right"}...::: — highlighted aside block
+ * - :::grid{cols=2}...::: — transparent 12-col container (grid-in-grid): children place via ![N]/data-span/--g-span like in a gallery, no card styling
+ * - Any container directive takes {span="N/M@center"} — the width it occupies on the parent grid (desktop N, mobile M, @center/@c/@line placement); e.g. :::gallery{span="8/12@center"} narrows a gallery to 8 centered columns on desktop
  */
 function ProjectContent({ markdown }: ProjectContentProps) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -388,9 +416,18 @@ function ProjectContent({ markdown }: ProjectContentProps) {
             </div>
           )
         },
-        video: ({ children, className, controls, style, ...props }) => (
+        video: ({ children, className, controls, style, ...rest }) => {
+          const rec = rest as Record<string, unknown>
+          const dataSpan = parseVideoSpan(rec.dataSpan ?? rec['data-span'])
+          const dataSpanM = parseVideoSpan(rec.dataSpanM ?? rec['data-span-m'])
+          const videoProps = { ...rec }
+          delete videoProps.dataSpan
+          delete videoProps.dataSpanM
+          delete videoProps['data-span']
+          delete videoProps['data-span-m']
+          return (
           <video
-            {...props}
+            {...videoProps}
             ref={(el) => {
               // React applies `muted` as a property after mount — too late for
               // the autoplay check, so browsers block it. Force it up front
@@ -410,11 +447,18 @@ function ProjectContent({ markdown }: ProjectContentProps) {
             controls={controls ?? false}
             className={cn('my-6 w-full rounded-xl md:rounded-2xl', className)}
             data-media
-            style={{ gridColumn: 'span var(--g-span, 1)', ...style }}
+            style={{
+              gridColumn: gridColumnFor(dataSpan.span, dataSpan.start),
+              ...(dataSpanM.span
+                ? { '--gc-m': gridColumnFor(dataSpanM.span, dataSpanM.start) }
+                : {}),
+              ...style,
+            } as CSSProperties}
           >
             {children}
           </video>
-        ),
+          )
+        },
         ul: ({ children }) => (
           <ul className="my-4 list-inside list-disc space-y-1 text-sm text-fg-secondary md:text-base">
             {children}

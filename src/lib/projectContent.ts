@@ -163,7 +163,9 @@ const cache = new Map<string, Promise<ParsedProject | null>>()
 export function fetchProjectContent(
   contentFile: string,
 ): Promise<ParsedProject | null> {
-  let promise = cache.get(contentFile)
+  // In dev, skip the in-memory cache so content.md edits show on navigation
+  const useCache = !import.meta.env.DEV
+  let promise = useCache ? cache.get(contentFile) : undefined
   if (!promise) {
     promise = fetch(contentFile, { cache: 'no-store' })
       .then((res) => {
@@ -193,7 +195,7 @@ export function fetchProjectContent(
         }
       })
       .catch(() => null)
-    cache.set(contentFile, promise)
+    if (useCache) cache.set(contentFile, promise)
   }
   return promise
 }

@@ -56,7 +56,9 @@ for await (const file of walk(PUBLIC_DIR)) {
     await sharp(file, { animated: true })
       .rotate()
       .resize({ width: MAX_WIDTH, withoutEnlargement: true })
-      .webp({ quality: QUALITY, smartSubsample: true, effort: 5 })
+      // smartSubsample off → 4:4:4 chroma: 4:2:0 smears colored text/edges
+      // on UI screenshots (cheap on flat art, big win on retina)
+      .webp({ quality: QUALITY, smartSubsample: false, effort: 5 })
       .toFile(webpPath)
     const { size: webpSize } = await fs.stat(webpPath)
     converted++

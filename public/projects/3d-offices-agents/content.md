@@ -17,15 +17,15 @@ cover: img-cover-6.png
 
 :::gallery{cols=3}
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="4" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-offices-agents/Anim-BO-Grey-10.mp4" type="video/mp4" />
 </video>
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="4" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-offices-agents/Anim-Basic-office.mp4" type="video/mp4" />
 </video>
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="4" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-offices-agents/Anim-UU.mp4" type="video/mp4" />
 </video>
 :::

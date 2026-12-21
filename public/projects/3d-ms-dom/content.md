@@ -9,7 +9,7 @@ cover: img-cover-9.png
 
 Все бытовые услуги в одном месте: видеосвязь с электриком или сантехником, сопровождение ремонтных работ, стирка или уборка — и даже садоводство.
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-ms-dom/-fin-dom_1.mp4" type="video/mp4" />
 </video>
 
@@ -21,7 +21,7 @@ cover: img-cover-9.png
 ![12](/projects/3d-ms-dom/789879160957293.63e5f077c09e9.png)
 :::
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-ms-dom/Cards-Products-Dom.mp4" type="video/mp4" />
 </video>
 
@@ -37,7 +37,7 @@ cover: img-cover-9.png
 ![12](/projects/3d-ms-dom/1f1989160957293.63e5fa8c038cc.jpg)
 :::
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-ms-dom/Online-Master-Dom.mp4" type="video/mp4" />
 </video>
 

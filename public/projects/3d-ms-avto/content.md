@@ -9,7 +9,7 @@ cover: img-cover-10.png
 
 Все автоуслуги в одном месте: видеосвязь с автомехаником, эвакуатор, сопровождение ремонта, сезонное обслуживание и помощь при покупке или продаже машины.
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-ms-avto/auto-fin%202_3.mp4" type="video/mp4" />
 </video>
 
@@ -19,7 +19,7 @@ cover: img-cover-10.png
 ![12](/projects/3d-ms-avto/9ba797161122283.63c7bfa85cdf4.png)
 :::
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-ms-avto/Car.mp4" type="video/mp4" />
 </video>
 
@@ -28,13 +28,13 @@ cover: img-cover-10.png
 ![12](/projects/3d-ms-avto/05d226161122283.63c7c67f9c0d0.png)
 :::
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-ms-avto/Objects-Avto.mp4" type="video/mp4" />
 </video>
 
 ![](/projects/3d-ms-avto/7c7146161122283.63c7c67f9e79c.png)
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-ms-avto/Tow%20Truck%20Order.mp4" type="video/mp4" />
 </video>
 
@@ -45,7 +45,7 @@ cover: img-cover-10.png
 ![12](/projects/3d-ms-avto/74416f161122283.63c7c67f9ad2d.png)
 :::
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-ms-avto/%D0%A1onsultation-Auto%201.mp4" type="video/mp4" />
 </video>
 

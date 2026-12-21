@@ -11,7 +11,7 @@ cover: img-cover-12.png
 
 ![](/projects/3d-okko-party/INTRO-01.png)
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-okko-party/INTRO-02-1.mp4" type="video/mp4" />
 </video>
 
@@ -25,17 +25,17 @@ cover: img-cover-12.png
 
 ![4](/projects/3d-okko-party/Step%204.png)
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="4" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-okko-party/Композиция 2.MP4" type="video/mp4" />
 </video>
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="4" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-okko-party/Композиция 3.MP4" type="video/mp4" />
 </video>
 
 ![4](</projects/3d-okko-party/7E30929E-7C12-4445-BFDF-94E4C1313FA4.JPG>)
 :::
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-okko-party/Test-2.mp4" type="video/mp4" />
 </video>

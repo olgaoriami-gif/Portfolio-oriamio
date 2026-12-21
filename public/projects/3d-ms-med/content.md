@@ -9,7 +9,7 @@ cover: img-cover-11.png
 
 Все медицинские услуги в одном месте: запись к врачу, быстрые онлайн-консультации или организация комплексного лечения и восстановления в клинике.
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-ms-med/%E2%80%94fin-2x_3.mp4" type="video/mp4" />
 </video>
 
@@ -32,7 +32,7 @@ cover: img-cover-11.png
 ![12](/projects/3d-ms-med/fb3a8c160934969.63e60367ebc72.png)
 :::
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-ms-med/Objects-med.mp4" type="video/mp4" />
 </video>
 
@@ -41,7 +41,7 @@ cover: img-cover-11.png
 ![6](/projects/3d-ms-med/ad4355160934969.63e6049959a7a.png)
 :::
 
-<video autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
+<video data-span="12" autoplay muted loop playsinline style="width: 100%; margin: 0px auto">
   <source src="/projects/3d-ms-med/Call.mp4" type="video/mp4" />
 </video>
 

@@ -24,7 +24,7 @@ cover: ONY/titul@2x.png
 ![12](/projects/2d-yandex-taxi/Artboard-7@2x.png)
 :::
 
-<video autoplay muted loop playsinline>
+<video data-span="12" autoplay muted loop playsinline>
   <source src="/projects/2d-yandex-taxi/FB-cover-5-rus.mp4" type="video/mp4" />
 </video>
 
@@ -80,7 +80,7 @@ cover: ONY/titul@2x.png
 ![12](/projects/2d-yandex-taxi/Character@2x.png)
 :::
 
-<video autoplay muted loop playsinline>
+<video data-span="12" autoplay muted loop playsinline>
   <source src="/projects/2d-yandex-taxi/Final -FB.mp4" type="video/mp4" />
 </video>
 

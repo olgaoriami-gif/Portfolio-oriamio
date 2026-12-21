@@ -222,7 +222,8 @@
    span — e.g. /4 = three per row. !important overrides inline span N */
 @media (max-width: 767.98px) {
   .pc-pad { --pp-scale: 0.5; }
-  .gallery-12 > * { grid-column: var(--gc-m, 1 / -1) !important; }
+  .gallery-12 > *,
+  .project-content-wrapper > * { grid-column: var(--gc-m, 1 / -1) !important; }
 
   /* Tighter wrapper on small screens: 16px → 12px radius and padding */
   .project-content-wrapper {

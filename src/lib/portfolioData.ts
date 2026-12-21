@@ -32,6 +32,7 @@ export const portfolioItems: PortfolioItem[] = [
   { type: 'project', id: '3d-ms-med', category: '3d' },
   { type: 'project', id: '3d-okko-party', category: '3d' },
   { type: 'project', id: '3d-plasticity', category: '3d' },
+  { type: 'project', id: '3d-rgs-samoosmotr', category: '3d' },
 
   // ── 2D ──────────────────────────────────────────────
   { type: 'project', id: '2d-podcast', category: '2d' },
