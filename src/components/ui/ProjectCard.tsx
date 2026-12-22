@@ -51,7 +51,10 @@ const spanMinHeights: Record<number, string> = {
 }
 
 /** Peak tilt angle in degrees at the card edge (pointer-follow effect) */
-const MAX_TILT = 4
+const MAX_TILT = 3
+/** Span at which the tilt keeps full strength — wider cards tilt less
+    so the edge displacement stays visually uniform across sizes */
+const TILT_REFERENCE_SPAN = 4
 
 function ProjectCard({
   title,
@@ -109,8 +112,9 @@ function ProjectCard({
     const rect = event.currentTarget.getBoundingClientRect()
     const px = (event.clientX - rect.left) / rect.width - 0.5
     const py = (event.clientY - rect.top) / rect.height - 0.5
-    tiltX.set(-py * MAX_TILT)
-    tiltY.set(px * MAX_TILT)
+    const maxTilt = MAX_TILT * Math.min(1, TILT_REFERENCE_SPAN / span)
+    tiltX.set(-py * maxTilt)
+    tiltY.set(px * maxTilt)
   }
   const handlePointerLeave = () => {
     tiltX.set(0)
