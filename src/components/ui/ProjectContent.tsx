@@ -200,6 +200,7 @@ function remarkDirectiveLayout() {
       } else if (name === 'one-columns') {
         if (applyPadding(attributes, style)) className += ' pc-pad'
         if (attributes.align) style.textAlign = attributes.align
+        className += ' one-columns'
       } else if (name === 'aside') {
         const position = attributes.position === 'right' ? 'md:ml-auto' : 'md:mr-auto'
         className += ` max-w-md rounded-xl bg-bg-card p-4 md:rounded-2xl md:p-6 ${position}`
