@@ -1,6 +1,13 @@
-import { motion } from 'framer-motion'
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { isDarkColor, useDominantColor } from '@/lib/dominantColor'
 import { typograph } from '@/lib/typograph'
 
 export type ProjectCardProps = {
@@ -14,6 +21,8 @@ export type ProjectCardProps = {
   borderColor?: string
   /** Custom background color */
   bgColor?: string
+  /** Stack-layer tint — falls back to the cover's extracted color */
+  accentColor?: string
   /** Whether the card opens project content */
   interactive?: boolean
   /** Whether the card has a content page and gets the stack hover effect */
@@ -41,6 +50,9 @@ const spanMinHeights: Record<number, string> = {
   12: 'min-h-[60vh] md:min-h-[70vh] min-[1921px]:min-h-[60vh]',
 }
 
+/** Peak tilt angle in degrees at the card edge (pointer-follow effect) */
+const MAX_TILT = 4
+
 function ProjectCard({
   title,
   image,
@@ -48,10 +60,63 @@ function ProjectCard({
   span = 6,
   borderColor,
   bgColor,
+  accentColor,
   interactive = false,
   hasContent = false,
   className,
 }: ProjectCardProps) {
+  const coverColor = useDominantColor(image)
+  // Manual accent: "#hex" or "#hex2,#hex3" — exact colors for stack
+  // layers 2 and 3 behind the cover (layer 1), no shifting.
+  const manual = accentColor
+    ?.split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+  const accent = manual?.[0] ?? coverColor?.color ?? null
+  // Auto mode shifts light tones toward black, dark tones toward white —
+  // same hue, subtle contrast step per layer
+  const dark = manual?.[0]
+    ? isDarkColor(manual[0])
+    : (coverColor?.dark ?? false)
+  const pole = dark ? '#ffffff' : '#000000'
+  // Stack index 1 is painted on top of index 0, so index 1 sits right
+  // behind the cover (layer 2) and index 0 is the deepest (layer 3) —
+  // manual shades count from the cover outwards
+  const layerBackground = (index: number): string | undefined => {
+    if (manual?.[1 - index]) return manual[1 - index]
+    if (!accent) return undefined
+    return `color-mix(in srgb, ${accent} ${93 - index * 7}%, ${pole})`
+  }
+
+  const reduceMotion = useReducedMotion()
+  const tiltX = useMotionValue(0)
+  const tiltY = useMotionValue(0)
+  const rotateX = useSpring(tiltX, { stiffness: 260, damping: 22, mass: 0.6 })
+  const rotateY = useSpring(tiltY, { stiffness: 260, damping: 22, mass: 0.6 })
+  // Stack layers chase the same tilt with lazier springs and a bit more
+  // amplitude — the stack splays slightly instead of moving rigidly
+  const lazyX1 = useSpring(tiltX, { stiffness: 150, damping: 17, mass: 0.9 })
+  const lazyY1 = useSpring(tiltY, { stiffness: 150, damping: 17, mass: 0.9 })
+  const lazyX2 = useSpring(tiltX, { stiffness: 100, damping: 15, mass: 1.1 })
+  const lazyY2 = useSpring(tiltY, { stiffness: 100, damping: 15, mass: 1.1 })
+  const layerRotations = [
+    { x: useTransform(lazyX1, (v) => v * 1.3), y: useTransform(lazyY1, (v) => v * 1.3) },
+    { x: useTransform(lazyX2, (v) => v * 1.6), y: useTransform(lazyY2, (v) => v * 1.6) },
+  ]
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || reduceMotion) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    const px = (event.clientX - rect.left) / rect.width - 0.5
+    const py = (event.clientY - rect.top) / rect.height - 0.5
+    tiltX.set(-py * MAX_TILT)
+    tiltY.set(px * MAX_TILT)
+  }
+  const handlePointerLeave = () => {
+    tiltX.set(0)
+    tiltY.set(0)
+  }
+
   const seed = [...title].reduce((sum, character) => sum + character.charCodeAt(0), 0)
   const direction = seed % 2 === 0 ? 1 : -1
   const stackLayers = [
@@ -68,17 +133,28 @@ function ProjectCard({
     <motion.div
       whileHover={{ y: -6 }}
       transition={{ duration: 0.25 }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{ rotateX, rotateY, transformPerspective: 900 }}
       className={cn('group h-full', className)}
     >
       <div className="relative h-full">
         {hasContent &&
           stackLayers.map((layer, index) => (
-            <div
+            <motion.div
               key={index}
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-[24px] border-[2px] border-[var(--color-border)] bg-bg-card opacity-0 shadow-none transition-all duration-300 ease-out group-hover:opacity-100"
+              className="pointer-events-none absolute inset-0 rounded-[24px] bg-bg-card opacity-0 shadow-none transition-all duration-300 ease-out group-hover:opacity-100"
               style={{
-                transform: `translate(${layer.x}px, ${layer.y}px) rotate(${layer.rotate}deg)`,
+                x: layer.x,
+                y: layer.y,
+                rotate: layer.rotate,
+                rotateX: layerRotations[index].x,
+                rotateY: layerRotations[index].y,
+                transformPerspective: 900,
+                ...(layerBackground(index)
+                  ? { backgroundColor: layerBackground(index) }
+                  : {}),
               }}
             />
           ))}

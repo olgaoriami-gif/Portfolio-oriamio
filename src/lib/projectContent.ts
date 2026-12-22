@@ -14,6 +14,8 @@ import type { Category } from '@/components/ui/CategorySwitcher'
  *                           # (words work too: full=12, half=6, third=4, quarter=3)
  * draft: true               # optional, hides the project from the UI and
  *                           # excludes its folder from the build entirely
+ * accent: "#7aa5d8"         # optional, tint for the card's stack layers —
+ *                           # overrides the color auto-extracted from the cover
  * ---
  */
 export type ProjectMeta = {
@@ -23,6 +25,8 @@ export type ProjectMeta = {
   cover?: string
   /** Card width in grid columns, 1–12 */
   span?: number
+  /** Tint color for the card's stack layers (CSS color) */
+  accent?: string
 }
 
 export type ParsedProject = {
@@ -190,6 +194,9 @@ export function fetchProjectContent(
               : undefined,
             cover: cover ? resolveAssetPath(cover, contentFile) : undefined,
             span: attrs.size ? normalizeSize(attrs.size) : undefined,
+            accent: /^[#a-zA-Z][\w\s(),.%#-]*$/.test(attrs.accent ?? '')
+              ? attrs.accent
+              : undefined,
           },
           body,
         }

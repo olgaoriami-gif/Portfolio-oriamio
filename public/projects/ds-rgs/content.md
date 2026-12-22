@@ -1,6 +1,6 @@
 ---
 title: Design System • RGS
-year:
+year: 2026
 category: design-system
 cover: img-Cover.png
 ---

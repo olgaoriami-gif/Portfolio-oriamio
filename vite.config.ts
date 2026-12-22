@@ -35,8 +35,10 @@ function collectDraftIds(root: string): string[] {
   return drafts.sort()
 }
 
-/** Entries of public/projects.order — "<id> [span]" per line, # comments */
-function readProjectOrder(root: string): { id: string; size?: string }[] {
+/** Entries of public/projects.order — "<id> [span] [accent]" per line, # comments */
+function readProjectOrder(
+  root: string,
+): { id: string; size?: string; color?: string }[] {
   try {
     return fs
       .readFileSync(path.resolve(root, 'public/projects.order'), 'utf8')
@@ -44,8 +46,11 @@ function readProjectOrder(root: string): { id: string; size?: string }[] {
       .map((line) => line.trim())
       .filter((line) => line && !line.startsWith('#'))
       .map((line) => {
-        const [id, size] = line.split(/\s+/)
-        return { id, size }
+        const [id, size, ...colorParts] = line.split(/\s+/)
+        // The accent may contain ", " between shades — rejoin, spaces inside
+        // a color list are insignificant anyway
+        const color = colorParts.join('') || undefined
+        return { id, size, color }
       })
   } catch {
     return []

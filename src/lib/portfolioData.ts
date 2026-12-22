@@ -13,6 +13,8 @@ export type PortfolioItem = {
   category?: Category
   borderColor?: string
   bgColor?: string
+  /** Stack-layer tint — content.md frontmatter "accent:" wins when present */
+  accent?: string
   /** Path to markdown file. Defaults to "/projects/<id>/content.md" */
   contentFile?: string
 }

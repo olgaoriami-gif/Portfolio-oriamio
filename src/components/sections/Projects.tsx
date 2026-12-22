@@ -10,7 +10,7 @@ import ShareButton from '@/components/ui/ShareButton'
 import { portfolioItems, type PortfolioItem } from '@/lib/portfolioData'
 import { isDraft } from '@/lib/drafts'
 import { isLightboxOpen } from '@/lib/lightboxStore'
-import { projectRank, projectSpan } from '@/lib/projectOrder'
+import { projectAccent, projectRank, projectSpan } from '@/lib/projectOrder'
 import {
   fetchProjectContent,
   projectContentFile,
@@ -116,7 +116,7 @@ function Projects() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="grid grid-cols-1 gap-10 md:grid-cols-12"
+          className="grid grid-cols-1 gap-6 md:grid-cols-12"
         >
           {projects.map((project, index) => {
             const parsed = mdContent[project.id]
@@ -167,6 +167,9 @@ function Projects() {
                   span={span}
                   borderColor={project.borderColor}
                   bgColor={project.bgColor}
+                  accentColor={
+                    projectAccent(project.id) ?? meta?.accent ?? project.accent
+                  }
                   interactive={isDynamic}
                   hasContent={isDynamic}
                 />

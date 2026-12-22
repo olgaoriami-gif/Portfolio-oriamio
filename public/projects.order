@@ -1,35 +1,41 @@
-# Порядок и размеры проектов на главной.
+# Порядок, размеры и акцентные цвета проектов на главной.
 #
-# Формат строки: <id> [span]
-#   id    — имя папки в public/projects/
-#   span  — ширина карточки в колонках сетки 1–12
-#           (без span берётся size: из frontmatter, иначе 6)
+# Формат строки: <id> [span] [accent]
+#   id     — имя папки в public/projects/
+#   span   — ширина карточки в колонках сетки 1–12
+#            (без span берётся size: из frontmatter, иначе 6)
+#   accent — цвета слоёв стека за обложкой (обложка = слой 1,
+#            за ней слои 2 и 3), применяются как есть:
+#            #hex         — слой 2 точно этим цветом,
+#                          слой 3 выводится автоматически
+#            #hex,#hex    — слой 2 и слой 3 соответственно
+#            (без accent цвета вычисляются из обложки)
 #
 # Порядок строк = порядок карточек. Строки с # — комментарии.
 # Проект без записи здесь попадает в конец списка.
 
 
-3d-lk-illustrations 4
-3d-success 8
-3d-discount-email 12
-3d-insurance-covers 5
-3d-dark-story 7
-3d-offices-agents 12
-3d-boon 4
-3d-double-trouble 8
-3d-ms-dom 4
-3d-ms-avto 4
-3d-ms-med 4
-3d-okko-party 6
-3d-plasticity 6
-3d-rgs-samoosmotr 6
-2d-podcast 4
-2d-yandex-taxi 8
-2d-lamoda-error 6
-2d-ozon-doubleb 6
-2d-ozon-black-friday 7
-2d-cosmo-wow 4
-2d-yandex-music 5
-2d-yandex-kids 12
-ds-rgs 6
-ds-rgs-icons 6
+3d-lk-illustrations 4 #d4d8e1, #e1e4ea
+3d-success 8 #106d2e, #1a435d
+3d-discount-email 12 #8bb6d6, #7ea6c7
+3d-insurance-covers 5 #d3cbc9, #b1a5a5
+3d-dark-story 7 #969a99, #848786
+3d-offices-agents 12 #6b002b, #702443
+3d-boon 4 #020202, #252525
+3d-double-trouble 8 #16a861, #ee73ae
+3d-ms-dom 4 #e5e9ec, #d6d9db
+3d-ms-avto 4 #e5e9ec, #d6d9db
+3d-ms-med 4 #dadfe2, #cbcfd2
+3d-okko-party 6 #31165b, #905edb
+3d-plasticity 6 #625be6, #02002d
+3d-rgs-samoosmotr 12 #c9cdd4, #ac8bab
+2d-podcast 4 #3f0b88, #47247a
+2d-yandex-taxi 8 #ffd042, #ffc144
+2d-lamoda-error 6 #afadad, #9e9e9e
+2d-ozon-doubleb 6 #c82d44, #5b978d
+2d-ozon-black-friday 7 #010101, #252525
+2d-cosmo-wow 4 #ffd1e8, #dbb4c8
+2d-yandex-music 5 #47063c, #612957
+2d-yandex-kids 12 #db28d5, #c72a2a
+ds-rgs 6 #f75454, #3e001b
+ds-rgs-icons 6 #3e001b, #f75454
