@@ -119,6 +119,22 @@ function resolveRootAssetUrls(body: string): string {
 }
 
 /**
+ * Resolves a relative font src inside ::font-preview{src="…"} directives and
+ * <font-preview src="…"> tags against the content.md directory — same rules
+ * as image paths. Absolute /projects/… paths and external URLs are left to
+ * resolveRootAssetUrls (which runs first).
+ */
+function resolveFontPreviewSrcs(body: string, contentFile: string): string {
+  return body.replace(
+    /((?:<font-preview\b|:{2,3}\s*font-preview\s*\{)[^>}]*?\bsrc=)(["'])([^"']+)\2/g,
+    (match, pre, quote, src) =>
+      /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(src) || src.startsWith('/')
+        ? match
+        : `${pre}${quote}${resolveAssetPath(src.trim(), contentFile)}${quote}`,
+  )
+}
+
+/**
  * Points src/href attributes in raw HTML (e.g. <img src="photo.png">)
  * at their .webp twins. External URLs are left alone.
  */
@@ -181,7 +197,10 @@ export function fetchProjectContent(
         if (raw == null) return null
         const { attrs, body: rawBody } = parseFrontmatter(raw)
         const body = preferWebpInHtml(
-          resolveRootAssetUrls(resolveBodyImages(rawBody, contentFile)),
+          resolveFontPreviewSrcs(
+            resolveRootAssetUrls(resolveBodyImages(rawBody, contentFile)),
+            contentFile,
+          ),
         )
         const cover =
           attrs.cover || firstImageSrc(body)

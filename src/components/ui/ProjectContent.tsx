@@ -8,13 +8,14 @@ import type { Node, Parent } from 'unist'
 import { cn } from '@/lib/utils'
 import { typograph } from '@/lib/typograph'
 import { openLightbox } from '@/lib/lightboxStore'
+import FontPreview from '@/components/ui/FontPreview'
 
 type ProjectContentProps = {
   markdown: string
 }
 
 type DirectiveNode = Parent & {
-  type: 'containerDirective'
+  type: 'containerDirective' | 'leafDirective'
   name: string
   attributes: Record<string, string>
 }
@@ -178,7 +179,7 @@ function remarkDirectiveLayout() {
     return Boolean(px || pt || pb)
   }
   return (tree: Node) => {
-    visit(tree, 'containerDirective', (node: DirectiveNode) => {
+    const handleDirective = (node: DirectiveNode) => {
       const { name, attributes } = node
       let className = 'my-6'
       const style: Record<string, string> = {}
@@ -221,15 +222,21 @@ function remarkDirectiveLayout() {
       }
 
       const data = ((node as unknown as { data?: Record<string, unknown> }).data ??= {})
-      data.hName = 'div'
+      // ::font-preview renders as a <font-preview> element — the components
+      // map below swaps it for the FontPreview component
+      const isFontPreview = name === 'font-preview'
+      data.hName = isFontPreview ? 'font-preview' : 'div'
       data.hProperties = {
         className,
+        ...(isFontPreview ? { src: attributes.src, name: attributes.name } : {}),
         ...(rowH ? { 'data-row-h': rowH } : {}),
         style: Object.entries(style)
           .map(([property, value]) => `${property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}: ${value}`)
           .join('; '),
       }
-    })
+    }
+    visit(tree, 'containerDirective', handleDirective)
+    visit(tree, 'leafDirective', handleDirective)
   }
 }
 
@@ -253,6 +260,7 @@ function remarkDirectiveLayout() {
  * - :::aside{position="right"}...::: — highlighted aside block
  * - :::grid{cols=2}...::: — transparent 12-col container (grid-in-grid): children place via ![N]/data-span/--g-span like in a gallery, no card styling
  * - Any container directive takes {span="N/M@center"} — the width it occupies on the parent grid (desktop N, mobile M, @center/@c/@line placement); e.g. :::gallery{span="8/12@center"} narrows a gallery to 8 centered columns on desktop
+ * - ::font-preview{src="font.ttf" name="Name"} — live font tester: Cyrillic/Latin/symbol tabs (only glyphs the font actually contains), a custom-text field and a size slider. Also works as raw <font-preview src="…"> HTML
  */
 function ProjectContent({ markdown }: ProjectContentProps) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -499,16 +507,30 @@ function ProjectContent({ markdown }: ProjectContentProps) {
         strong: ({ children }) => (
           <strong className="font-semibold text-fg">{children}</strong>
         ),
-        a: ({ href, children }) => (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent underline decoration-wavy hover:text-accent-hover"
-          >
-            {children}
-          </a>
+        'font-preview': ({ src, name, className, style }) => (
+          <FontPreview src={src} name={name} className={className} style={style} />
         ),
+        a: ({ href, children, ...props }) => {
+          const extra = { ...props } as Record<string, unknown>
+          delete extra.node // react-markdown's AST ref must not reach the DOM
+          // Download links (raw HTML in content.md) keep their own target
+          // and styling; plain links stay external wavy-underlined
+          const plain = extra.download == null && extra.target == null
+          return (
+            <a
+              href={href}
+              {...extra}
+              target={plain ? '_blank' : (extra.target as string | undefined)}
+              rel={plain ? 'noopener noreferrer' : undefined}
+              className={
+                (extra.className as string | undefined) ??
+                'text-accent underline decoration-wavy hover:text-accent-hover'
+              }
+            >
+              {children}
+            </a>
+          )
+        },
       }}
     >
       {markdown}

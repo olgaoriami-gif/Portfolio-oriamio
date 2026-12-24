@@ -204,6 +204,25 @@
 .project-content > :first-child { margin-top: 0; }
 .project-content > :last-child { margin-bottom: 0; }
 
+/* Download button — raw <a download class="download-btn"> in content.md */
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.download-btn:hover {
+  background: var(--color-bg-card);
+  border-color: var(--color-border-hover);
+}
+
 /* `---` spacer height: --sp units of the spacing scale (×0.25rem). Mobile
    gets half of it, or --sp-m when set. Explicit-unit values (--- (60px))
    are applied inline and don't scale */
