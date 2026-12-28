@@ -1,7 +1,14 @@
-import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ExternalLink, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react'
 
 import { type Category } from '@/components/ui/CategorySwitcher'
 import ProjectCard from '@/components/ui/ProjectCard'
@@ -10,12 +17,67 @@ import ShareButton from '@/components/ui/ShareButton'
 import { portfolioItems, type PortfolioItem } from '@/lib/portfolioData'
 import { isDraft } from '@/lib/drafts'
 import { isLightboxOpen } from '@/lib/lightboxStore'
+import { useAboutState } from '@/lib/aboutStore'
+import ContactIcons from '@/components/ui/ContactIcons'
 import { projectAccent, projectRank, projectSpan } from '@/lib/projectOrder'
+import { trackGoal } from '@/lib/analytics'
+import { typograph } from '@/lib/typograph'
 import {
+  fetchFrontmatter,
   fetchProjectContent,
   projectContentFile,
   type ParsedProject,
 } from '@/lib/projectContent'
+
+// Fallback copy — public/hero.md overrides it at runtime.
+// "[avatar]" in heading is replaced with the portrait image.
+const heroContent = {
+  heading: 'Оля [avatar] Баранова',
+  description:
+    'Графика, 3D и дизайн-системы — от иллюстрации до библиотеки компонентов',
+}
+
+const heroAvatar = `${import.meta.env.BASE_URL}about/foto-avatar.webp`
+
+/** Intro card — always the first grid cell; span/accent come from projects.order */
+function HeroCard({ hero }: { hero: typeof heroContent }) {
+  const span = projectSpan('hero') ?? 7
+  const accent = projectAccent('hero')?.split(',')[0]?.trim()
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 32 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45 }}
+      className={`relative ${spanClasses[span] ?? 'md:col-span-7'}`}
+    >
+      <div
+        className="flex h-full min-h-[36vh] flex-col justify-end gap-6 rounded-[24px] border-[2px] p-6 md:min-h-[42vh] md:gap-8 md:p-8 lg:p-10"
+        style={{ borderColor: accent ?? 'var(--color-border)' }}
+      >
+        <h1 className="text-pretty font-[family-name:var(--font-heading)] text-2xl font-medium leading-[1.1] tracking-tight text-fg md:text-3xl lg:text-4xl">
+          {hero.heading.split('[avatar]').map((part, i) => (
+            <Fragment key={i}>
+              {i > 0 && (
+                <img
+                  src={heroAvatar}
+                  alt=""
+                  className="-my-[0.35em] inline-block h-[1.6em] w-[1.6em] rounded-full object-cover align-[-0.2em]"
+                />
+              )}
+              {typograph(part)}
+            </Fragment>
+          ))}
+        </h1>
+        <div className="flex flex-col items-start gap-4">
+          <p className="max-w-2xl text-sm leading-relaxed text-fg-secondary md:text-base">
+            {typograph(hero.description)}
+          </p>
+          <ContactIcons placement="hero" />
+        </div>
+      </div>
+    </motion.div>
+  )
+}
 
 const spanClasses: Record<number, string> = {
   1: 'md:col-span-1',
@@ -35,16 +97,35 @@ const spanClasses: Record<number, string> = {
 
 
 function Projects() {
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const navigate = useNavigate()
   const raw = searchParams.get('category')
   const active: Category =
     raw === 'all' || raw === '3d' || raw === '2d' || raw === 'design-system'
       ? raw
       : 'all'
   const showDrafts = searchParams.has('drafts')
+  const expandedId = searchParams.get('project')
+  const { open: aboutOpen } = useAboutState()
 
-  const [expandedId, setExpandedId] = useState<string | null>(null)
+  // Card clicks push ?project=<id>; prev/next replaces it instead, so flipping
+  // through projects doesn't grow the history stack
+  const openedFromGrid = useRef(false)
+
   const [mdContent, setMdContent] = useState<Record<string, ParsedProject>>({})
+  const [hero, setHero] = useState(heroContent)
+
+  // public/hero.md frontmatter overrides the fallback copy
+  useEffect(() => {
+    fetchFrontmatter(`${import.meta.env.BASE_URL}hero.md`).then((attrs) => {
+      if (attrs) {
+        setHero({
+          heading: attrs.heading || heroContent.heading,
+          description: attrs.description || heroContent.description,
+        })
+      }
+    })
+  }, [])
 
   useEffect(() => {
     const projects = portfolioItems.filter(
@@ -65,25 +146,54 @@ function Projects() {
     })
   }, [])
 
-  useEffect(() => {
-    setExpandedId(null)
-  }, [active])
+  const openProject = useCallback(
+    (id: string, replace = false) => {
+      if (!replace) openedFromGrid.current = true
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev)
+          next.set('project', id)
+          return next
+        },
+        { replace },
+      )
+    },
+    [setSearchParams],
+  )
 
-  // Locks page scroll and handles Escape while the overlay is open.
+  // Card clicks push a history entry — closing them goes back to the grid.
+  // A deep link is the session's own entry — closing it just drops the param,
+  // otherwise Back would leave the site.
+  const closeProject = useCallback(() => {
+    if (openedFromGrid.current) {
+      openedFromGrid.current = false
+      navigate(-1)
+    } else {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev)
+          next.delete('project')
+          return next
+        },
+        { replace: true },
+      )
+    }
+  }, [navigate, setSearchParams])
+
+  // Switching the category invalidates an open project
+  const prevActive = useRef(active)
   useEffect(() => {
-    if (!expandedId) return
-    const prevOverflow = document.documentElement.style.overflow
-    document.documentElement.style.overflow = 'hidden'
-    const onKeyDown = (event: KeyboardEvent) => {
-      // Escape inside the lightbox closes it, not the expanded project
-      if (event.key === 'Escape' && !isLightboxOpen()) setExpandedId(null)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.documentElement.style.overflow = prevOverflow
-      window.removeEventListener('keydown', onKeyDown)
-    }
-  }, [expandedId])
+    if (prevActive.current === active) return
+    prevActive.current = active
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('project')
+        return next
+      },
+      { replace: true },
+    )
+  }, [active, setSearchParams])
 
   const projects = useMemo(
     () =>
@@ -105,8 +215,52 @@ function Projects() {
     [expandedId, projects],
   )
 
+  const expandedIndex = activeProject
+    ? projects.findIndex((project) => project.id === activeProject.id)
+    : -1
+  const prevProject = expandedIndex > 0 ? projects[expandedIndex - 1] : null
+  const nextProject =
+    expandedIndex >= 0 && expandedIndex < projects.length - 1
+      ? projects[expandedIndex + 1]
+      : null
+
+  // Locks page scroll; Escape closes, arrows flip to prev/next project
+  useEffect(() => {
+    if (!expandedId) return
+    const prevOverflow = document.documentElement.style.overflow
+    document.documentElement.style.overflow = 'hidden'
+    const onKeyDown = (event: KeyboardEvent) => {
+      // Inside the lightbox or about modal keys belong to that top layer
+      if (isLightboxOpen() || aboutOpen) return
+      if (event.key === 'Escape') closeProject()
+      else if (event.key === 'ArrowLeft' && prevProject)
+        openProject(prevProject.id, true)
+      else if (event.key === 'ArrowRight' && nextProject)
+        openProject(nextProject.id, true)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.documentElement.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [
+    expandedId,
+    prevProject,
+    nextProject,
+    openProject,
+    closeProject,
+    aboutOpen,
+  ])
+
+  useEffect(() => {
+    if (activeProject)
+      trackGoal('open_project', { project: activeProject.id, via: 'grid' })
+  }, [activeProject])
+
 
   const expandedMeta = activeProject ? mdContent[activeProject.id]?.meta : undefined
+  const siblingTitle = (item: PortfolioItem) =>
+    mdContent[item.id]?.meta.title ?? item.title ?? item.id
 
   return (
     <section id="projects" className="py-8">
@@ -118,6 +272,7 @@ function Projects() {
           transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="grid grid-cols-1 gap-6 md:grid-cols-12"
         >
+          <HeroCard hero={hero} />
           {projects.map((project, index) => {
             const parsed = mdContent[project.id]
             const meta = parsed?.meta
@@ -128,28 +283,45 @@ function Projects() {
             const isDynamic = Boolean(parsed)
 
             return (
-              <motion.div
+              <motion.a
                 key={project.id}
                 id={`card-${project.id}`}
+                href={
+                  isDynamic
+                    ? `${import.meta.env.BASE_URL}projects/${project.id}`
+                    : undefined
+                }
                 initial={{ opacity: 0, y: 32 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: index * 0.08 }}
                 onClick={
-                  isDynamic ? () => setExpandedId(project.id) : undefined
+                  isDynamic
+                    ? (event) => {
+                        // Modified clicks open the standalone page in a new tab
+                        if (
+                          event.metaKey ||
+                          event.ctrlKey ||
+                          event.shiftKey ||
+                          event.altKey
+                        )
+                          return
+                        event.preventDefault()
+                        openProject(project.id)
+                      }
+                    : undefined
                 }
                 onKeyDown={
                   isDynamic
                     ? (event) => {
-                        if (event.key === 'Enter' || event.key === ' ') {
+                        // Enter activates the link natively; Space does not
+                        if (event.key === ' ') {
                           event.preventDefault()
-                          setExpandedId(project.id)
+                          openProject(project.id)
                         }
                       }
                     : undefined
                 }
-                role={isDynamic ? 'button' : undefined}
-                tabIndex={isDynamic ? 0 : undefined}
-                className={`${spanClasses[span]} relative ${
+                className={`${spanClasses[span]} relative block ${
                   isDynamic
                     ? 'cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-fg focus-visible:ring-offset-4 focus-visible:ring-offset-bg'
                     : ''
@@ -173,7 +345,7 @@ function Projects() {
                   interactive={isDynamic}
                   hasContent={isDynamic}
                 />
-              </motion.div>
+              </motion.a>
             )
           })}
         </motion.div>
@@ -205,7 +377,7 @@ function Projects() {
                 href={`${import.meta.env.BASE_URL}projects/${activeProject.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-8 items-center rounded-full bg-black/30 px-2.5 text-xs text-[var(--color-static-white)] backdrop-blur-sm transition-colors hover:bg-black/50"
+                className="group flex h-8 items-center rounded-full bg-black/30 px-2.5 text-xs text-[var(--color-static-white)] backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:bg-black/50 active:scale-95"
               >
                 <ExternalLink size={14} />
                 <span className="max-w-0 overflow-hidden whitespace-nowrap opacity-0 transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:ml-1.5 group-hover:max-w-40 group-hover:opacity-100 group-focus-visible:ml-1.5 group-focus-visible:max-w-40 group-focus-visible:opacity-100">
@@ -218,12 +390,12 @@ function Projects() {
                   `${import.meta.env.BASE_URL}projects/${activeProject.id}`,
                   window.location.origin,
                 ).toString()}
-                className="group flex h-8 items-center rounded-full bg-black/30 px-2.5 text-xs text-[var(--color-static-white)] backdrop-blur-sm transition-colors hover:bg-black/50"
+                className="group flex h-8 items-center rounded-full bg-black/30 px-2.5 text-xs text-[var(--color-static-white)] backdrop-blur-sm hover:bg-black/50"
               />
               <button
                 type="button"
-                onClick={() => setExpandedId(null)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-black/30 backdrop-blur-sm transition-colors hover:bg-black/50"
+                onClick={closeProject}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-black/30 backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:bg-black/50 active:scale-95"
                 aria-label="Закрыть"
               >
                 <X size={18} className="text-[var(--color-static-white)]" />
@@ -241,11 +413,39 @@ function Projects() {
               <div className="mb-6 flex items-center justify-between gap-4 text-sm text-fg-muted">
                 <button
                   type="button"
-                  onClick={() => setExpandedId(null)}
-                  className="transition-colors hover:text-fg"
+                  onClick={closeProject}
+                  className="transition-all duration-200 hover:scale-105 hover:text-fg active:scale-95"
                 >
                   ← Все проекты
                 </button>
+                <div className="flex items-center gap-4">
+                  {prevProject && (
+                    <button
+                      type="button"
+                      onClick={() => openProject(prevProject.id, true)}
+                      className="flex items-center gap-1 transition-all duration-200 hover:scale-105 hover:text-fg active:scale-95"
+                      aria-label={`Предыдущий проект: ${siblingTitle(prevProject)}`}
+                    >
+                      <ChevronLeft size={16} />
+                      <span className="hidden max-w-40 truncate sm:inline">
+                        {siblingTitle(prevProject)}
+                      </span>
+                    </button>
+                  )}
+                  {nextProject && (
+                    <button
+                      type="button"
+                      onClick={() => openProject(nextProject.id, true)}
+                      className="flex items-center gap-1 transition-all duration-200 hover:scale-105 hover:text-fg active:scale-95"
+                      aria-label={`Следующий проект: ${siblingTitle(nextProject)}`}
+                    >
+                      <span className="hidden max-w-40 truncate sm:inline">
+                        {siblingTitle(nextProject)}
+                      </span>
+                      <ChevronRight size={16} />
+                    </button>
+                  )}
+                </div>
               </div>
               <ExpandedProject
                 title={
@@ -255,7 +455,7 @@ function Projects() {
                 contentFile={projectContentFile(activeProject)}
                 borderColor={activeProject.borderColor}
                 bgColor={activeProject.bgColor}
-                onClose={() => setExpandedId(null)}
+                onClose={closeProject}
               />
             </motion.div>
           </motion.div>

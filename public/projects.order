@@ -13,11 +13,15 @@
 #
 # Порядок строк = порядок карточек. Строки с # — комментарии.
 # Проект без записи здесь попадает в конец списка.
+#
+# hero — интро-карточка (всегда первая): span = её ширина,
+#        accent = цвет контура (без accent — стандартный бордер)
 
 
-3d-lk-illustrations 4 #d4d8e1, #e1e4ea
-3d-success 8 #106d2e, #1a435d
-3d-discount-email 12 #8bb6d6, #7ea6c7
+hero 7
+3d-lk-illustrations 5 #d4d8e1, #e1e4ea
+3d-success 6 #106d2e, #1a435d
+3d-discount-email 6 #8bb6d6, #7ea6c7
 3d-insurance-covers 5 #d3cbc9, #b1a5a5
 3d-dark-story 7 #969a99, #848786
 3d-offices-agents 12 #6b002b, #702443

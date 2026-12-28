@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import ProjectContent from './ProjectContent'
 import { useProjectContent } from '@/lib/projectContent'
 import { openLightbox, isLightboxOpen } from '@/lib/lightboxStore'
+import { useAboutState } from '@/lib/aboutStore'
 
 type ExpandedProjectProps = {
   id?: string
@@ -25,6 +26,7 @@ function ExpandedProject({
 }: ExpandedProjectProps) {
   const parsed = useProjectContent(contentFile)
   const containerRef = useRef<HTMLDivElement>(null)
+  const { open: aboutOpen } = useAboutState()
 
   // Close when clicking outside the expanded card.
   const onCloseRef = useRef(onClose)
@@ -38,15 +40,16 @@ function ExpandedProject({
         containerRef.current &&
         !containerRef.current.contains(event.target as Node) &&
         !(event.target as Element).closest('[data-preview-bar]') &&
-        // clicks inside the lightbox overlay must not close the card
-        !isLightboxOpen()
+        // clicks inside the lightbox or about overlay must not close the card
+        !isLightboxOpen() &&
+        !aboutOpen
       ) {
         onCloseRef.current()
       }
     }
     document.addEventListener('pointerdown', handlePointerDown)
     return () => document.removeEventListener('pointerdown', handlePointerDown)
-  }, [])
+  }, [aboutOpen])
 
   const style: React.CSSProperties = {
     ...(borderColor ? { borderColor } : {}),

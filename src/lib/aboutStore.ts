@@ -2,21 +2,9 @@ import { useSyncExternalStore } from 'react'
 
 type AboutState = {
   open: boolean
-  /** true once the intro modal has been dismissed in this tab session */
-  seen: boolean
 }
 
-const SEEN_KEY = 'about-seen'
-
-function readSeen(): boolean {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-let state: AboutState = { open: false, seen: readSeen() }
+let state: AboutState = { open: false }
 
 const listeners = new Set<() => void>()
 
@@ -37,14 +25,7 @@ export function openAbout() {
 }
 
 export function closeAbout() {
-  if (!state.seen) {
-    try {
-      sessionStorage.setItem(SEEN_KEY, '1')
-    } catch {
-      /* storage unavailable — keep in-memory flag */
-    }
-  }
-  setState({ open: false, seen: true })
+  setState({ open: false })
 }
 
 export function useAboutState(): AboutState {

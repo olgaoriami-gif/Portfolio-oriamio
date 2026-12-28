@@ -1,12 +1,19 @@
+import { useEffect, useMemo, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 
 import ProjectContent from '@/components/ui/ProjectContent'
 import ShareButton from '@/components/ui/ShareButton'
-import { portfolioItems } from '@/lib/portfolioData'
+import { portfolioItems, type PortfolioItem } from '@/lib/portfolioData'
 import { isDraft } from '@/lib/drafts'
-import { projectContentFile, useProjectContent } from '@/lib/projectContent'
+import {
+  fetchProjectContent,
+  projectContentFile,
+  useProjectContent,
+} from '@/lib/projectContent'
+import { projectRank } from '@/lib/projectOrder'
 import { openLightbox } from '@/lib/lightboxStore'
+import { trackGoal } from '@/lib/analytics'
 
 type ProjectNavigationProps = {
   category: string
@@ -23,12 +30,14 @@ function ProjectNavigation({ category, url }: ProjectNavigationProps) {
         <span>{category}</span>
         <ShareButton
           url={url}
-          className="flex items-center gap-1.5 text-xs transition-colors hover:text-fg"
+          className="flex items-center gap-1.5 text-xs hover:text-fg"
         />
       </div>
     </div>
   )
 }
+
+type ProjectEntry = Extract<PortfolioItem, { type: 'project' }>
 
 function ProjectPage() {
   const { projectId } = useParams<{ projectId: string }>()
@@ -41,6 +50,40 @@ function ProjectPage() {
       ? projectContentFile(project)
       : undefined,
   )
+
+  // Prev/next across the whole portfolio in projects.order ranking
+  const ordered = useMemo(
+    () =>
+      portfolioItems.filter(
+        (item): item is ProjectEntry =>
+          item.type === 'project' && !isDraft(item.id),
+      ).sort((a, b) => projectRank(a.id) - projectRank(b.id)),
+    [],
+  )
+  const index = project ? ordered.findIndex((i) => i.id === project.id) : -1
+  const prevProject = index > 0 ? ordered[index - 1] : null
+  const nextProject =
+    index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : null
+
+  const [siblingTitles, setSiblingTitles] = useState<Record<string, string>>({})
+  useEffect(() => {
+    for (const item of [prevProject, nextProject]) {
+      if (!item || siblingTitles[item.id]) continue
+      fetchProjectContent(projectContentFile(item)).then((parsedItem) => {
+        const siblingTitle = parsedItem?.meta.title ?? item.title
+        if (siblingTitle) {
+          setSiblingTitles((prev) =>
+            prev[item.id] ? prev : { ...prev, [item.id]: siblingTitle },
+          )
+        }
+      })
+    }
+  }, [prevProject, nextProject, siblingTitles])
+
+  useEffect(() => {
+    if (project)
+      trackGoal('open_project', { project: project.id, via: 'page' })
+  }, [project])
 
   if (
     !project ||
@@ -137,7 +180,26 @@ function ProjectPage() {
         </div>
 
         <div className="mt-6">
-          <ProjectNavigation category={category} url={pageUrl} />
+          <div className="flex items-center justify-between gap-4 text-sm text-fg-muted">
+            {prevProject ? (
+              <Link
+                to={`/projects/${prevProject.id}`}
+                className="min-w-0 truncate transition-colors hover:text-fg"
+              >
+                ← {siblingTitles[prevProject.id] ?? 'Предыдущий проект'}
+              </Link>
+            ) : (
+              <span />
+            )}
+            {nextProject ? (
+              <Link
+                to={`/projects/${nextProject.id}`}
+                className="min-w-0 truncate transition-colors hover:text-fg"
+              >
+                {siblingTitles[nextProject.id] ?? 'Следующий проект'} →
+              </Link>
+            ) : null}
+          </div>
         </div>
       </article>
     </>

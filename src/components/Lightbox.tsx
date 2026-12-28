@@ -257,7 +257,7 @@ function Lightbox() {
               event.stopPropagation()
               closeLightbox()
             }}
-            className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/30 backdrop-blur-sm transition-colors hover:bg-black/50"
+            className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/30 backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:bg-black/50 active:scale-95"
             aria-label="Закрыть"
           >
             <X size={20} className="text-[var(--color-static-white)]" />

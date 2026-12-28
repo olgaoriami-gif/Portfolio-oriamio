@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { Menu, X, Sun, Moon } from 'lucide-react'
 import { useTheme } from '@/lib/useTheme'
-import { openAbout } from '@/lib/aboutStore'
 import CategorySwitcher, { type Category } from '@/components/ui/CategorySwitcher'
 
 function Header() {
@@ -17,7 +15,7 @@ function Header() {
   const active: Category =
     raw === 'all' || raw === '3d' || raw === '2d' || raw === 'design-system'
       ? raw
-      : '3d'
+      : 'all'
 
   const isHome = location.pathname === '/'
 
@@ -60,7 +58,7 @@ function Header() {
       }`}
     >
       <div className="mx-auto flex h-20 w-full items-center justify-between px-4">
-        <div className={`${pill} gap-3 py-2 pl-4 pr-2`}>
+        <div className={`${pill} px-4 py-2`}>
           <Link
             to="/"
             onClick={() => {
@@ -70,31 +68,6 @@ function Header() {
           >
             <span>ORIAMIO</span>
           </Link>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-            className="group relative"
-          >
-            <button
-              type="button"
-              onClick={openAbout}
-              aria-label="Обо мне — написать мне"
-              className="block h-11 w-11 overflow-hidden rounded-full transition-transform duration-200 hover:scale-110 active:scale-95 md:h-12 md:w-12"
-            >
-              <img
-                src={`${import.meta.env.BASE_URL}about/foto-avatar.webp`}
-                alt="Оля Баранова"
-                className="h-full w-full object-cover"
-              />
-            </button>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-full mt-2 translate-y-1 whitespace-nowrap rounded-full border-[length:var(--border-width)] border-[var(--color-border)] bg-bg-elevated px-3 py-1.5 text-xs font-medium text-fg opacity-0 shadow-lg transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100"
-            >
-              Напиши мне!
-            </span>
-          </motion.div>
         </div>
         <div className="flex items-center gap-2">
           {isHome && (
@@ -108,7 +81,7 @@ function Header() {
             <button
               type="button"
               onClick={toggle}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-fg-secondary transition-colors hover:bg-bg-elevated hover:text-fg"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-fg-secondary transition-all duration-200 hover:scale-110 hover:bg-bg-elevated hover:text-fg active:scale-95"
               aria-label={theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
             >
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
@@ -117,7 +90,7 @@ function Header() {
             {isHome && (
               <button
                 type="button"
-                className="flex h-9 w-9 items-center justify-center rounded-full text-fg-secondary transition-colors hover:bg-bg-elevated hover:text-fg md:hidden"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-fg-secondary transition-all duration-200 hover:scale-110 hover:bg-bg-elevated hover:text-fg active:scale-95 md:hidden"
                 aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
                 aria-expanded={open}
                 onClick={() => setOpen((s) => !s)}

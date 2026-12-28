@@ -173,6 +173,24 @@ export function normalizeSize(value: string): number | undefined {
   return undefined
 }
 
+/**
+ * Fetches a markdown file and returns its raw frontmatter attributes —
+ * unlike fetchProjectContent, keeps every key (used by hero.md and other
+ * free-form content files). Returns null when the file is missing.
+ */
+export async function fetchFrontmatter(
+  file: string,
+): Promise<Record<string, string> | null> {
+  try {
+    const res = await fetch(file, { cache: 'no-store' })
+    const contentType = res.headers.get('content-type') ?? ''
+    if (!res.ok || contentType.includes('text/html')) return null
+    return parseFrontmatter(await res.text()).attrs
+  } catch {
+    return null
+  }
+}
+
 const cache = new Map<string, Promise<ParsedProject | null>>()
 
 /**

@@ -9,8 +9,11 @@ function App() {
   return (
     <>
       <Helmet>
-        <title>Портфолио</title>
-        <meta name="description" content="Портфолио дизайнера" />
+        <title>Оля Баранова — Портфолио</title>
+        <meta
+          name="description"
+          content="Портфолио графического дизайнера, 3D-дизайнера и архитектора дизайн-систем"
+        />
         <link rel="canonical" href="https://oriamio.space/" />
       </Helmet>
       <Routes>

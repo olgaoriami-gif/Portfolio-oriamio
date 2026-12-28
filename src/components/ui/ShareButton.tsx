@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Share2 } from 'lucide-react'
+import { trackGoal } from '@/lib/analytics'
 
 type ShareButtonProps = {
   url: string
@@ -33,6 +34,7 @@ function ShareButton({ url, className = '', expandOnHover }: ShareButtonProps) {
 
   const onClick = async () => {
     if (await copyToClipboard(url)) {
+      trackGoal('share_click', { url })
       setCopied(true)
       window.clearTimeout(timer.current)
       timer.current = window.setTimeout(() => setCopied(false), 2000)
@@ -40,7 +42,12 @@ function ShareButton({ url, className = '', expandOnHover }: ShareButtonProps) {
   }
 
   return (
-    <button type="button" onClick={onClick} className={className} aria-live="polite">
+    <button
+      type="button"
+      onClick={onClick}
+      className={`${className} transition-all duration-200 hover:scale-110 active:scale-95`}
+      aria-live="polite"
+    >
       {copied ? <Check size={14} /> : <Share2 size={14} />}
       <span
         className={

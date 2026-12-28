@@ -1,8 +1,10 @@
 import { useEffect, type MouseEvent } from 'react'
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion'
-import { Mail, Send, X } from 'lucide-react'
+import { Instagram, Mail, Send, X } from 'lucide-react'
+import { BehanceIcon } from '@/components/ui/BrandIcons'
 import { typograph } from '@/lib/typograph'
 import { closeAbout, useAboutState } from '@/lib/aboutStore'
+import { trackGoal } from '@/lib/analytics'
 
 const aboutContent = {
   heading: 'Оля Баранова',
@@ -14,6 +16,8 @@ const aboutContent = {
 const contacts = [
   { label: 'Email', value: 'olga.oriami@gmail.com', href: 'mailto:olga.oriami@gmail.com', icon: Mail },
   { label: 'Telegram', value: '@oriamio', href: 'https://t.me/oriamio', icon: Send },
+  { label: 'Instagram', value: '@oriamio', href: 'https://instagram.com/oriamio', icon: Instagram },
+  { label: 'Behance', value: 'behance.net/oriamio', href: 'https://www.behance.net/oriamio', icon: BehanceIcon },
 ]
 
 function AboutModal() {
@@ -82,7 +86,7 @@ function AboutModal() {
             <button
               type="button"
               onClick={closeAbout}
-              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/30 backdrop-blur-sm transition-colors hover:bg-black/50"
+              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/30 backdrop-blur-sm transition-all duration-200 hover:scale-110 hover:bg-black/50 active:scale-95"
               aria-label="Закрыть"
             >
               <X size={20} className="text-[var(--color-static-white)]" />
@@ -137,10 +141,17 @@ function AboutModal() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-full border-[2px] border-[var(--color-border)] px-4 py-2 text-sm font-medium text-fg-secondary transition-colors hover:border-[var(--color-border-hover)] hover:text-fg"
+                      aria-label={`${label}: ${value}`}
+                      title={value}
+                      onClick={() =>
+                        trackGoal('contact_click', {
+                          target: label.toLowerCase(),
+                          placement: 'modal',
+                        })
+                      }
+                      className="flex h-12 w-12 items-center justify-center rounded-full border-[2px] border-[var(--color-border)] font-medium text-fg-secondary transition-all duration-200 hover:scale-110 hover:border-[var(--color-border-hover)] hover:text-fg active:scale-95"
                     >
-                      <Icon size={16} />
-                      {value}
+                      <Icon size={18} />
                     </a>
                   ))}
                 </motion.div>
