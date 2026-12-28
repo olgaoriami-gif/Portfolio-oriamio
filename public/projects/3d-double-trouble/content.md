@@ -1,7 +1,7 @@
 ---
 title: Double Trouble
 year: 2022
-category: 3d
+category: 3d, type
 cover: img-cover-8.png
 ---
 

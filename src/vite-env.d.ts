@@ -6,7 +6,12 @@ declare module 'virtual:portfolio-drafts' {
 }
 
 declare module 'virtual:portfolio-order' {
-  const entries: { id: string; size?: string; color?: string }[]
+  const entries: {
+    id: string
+    size?: string
+    color?: string
+    section: string
+  }[]
   export default entries
 }
 

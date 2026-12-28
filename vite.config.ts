@@ -35,22 +35,30 @@ function collectDraftIds(root: string): string[] {
   return drafts.sort()
 }
 
-/** Entries of public/projects.order — "<id> [span] [accent]" per line, # comments */
+/** Entries of public/projects.order — "[category]" section headers switch the
+ *  filter the following lines apply to ('all' before the first header), then
+ *  "<id> [span] [accent]" per line, # comments */
 function readProjectOrder(
   root: string,
-): { id: string; size?: string; color?: string }[] {
+): { id: string; size?: string; color?: string; section: string }[] {
   try {
+    let section = 'all'
     return fs
       .readFileSync(path.resolve(root, 'public/projects.order'), 'utf8')
       .split(/\r?\n/)
       .map((line) => line.trim())
       .filter((line) => line && !line.startsWith('#'))
-      .map((line) => {
+      .flatMap((line) => {
+        const header = line.match(/^\[([^\]]+)\]$/)
+        if (header) {
+          section = header[1].trim().toLowerCase()
+          return []
+        }
         const [id, size, ...colorParts] = line.split(/\s+/)
         // The accent may contain ", " between shades — rejoin, spaces inside
         // a color list are insignificant anyway
         const color = colorParts.join('') || undefined
-        return { id, size, color }
+        return [{ id, size, color, section }]
       })
   } catch {
     return []

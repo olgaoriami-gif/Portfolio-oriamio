@@ -1,7 +1,7 @@
 ---
 title: Dark Story Type
 year: 2022
-category: 3d
+category: 3d, type
 cover: img-cover-5.png
 ---
 

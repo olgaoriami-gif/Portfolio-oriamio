@@ -14,8 +14,17 @@
 # Порядок строк = порядок карточек. Строки с # — комментарии.
 # Проект без записи здесь попадает в конец списка.
 #
-# hero — интро-карточка (всегда первая): span = её ширина,
-#        accent = цвет контура (без accent — стандартный бордер)
+# Секция [категория] задаёт только порядок внутри фильтра:
+#   [3d], [2d], [type], [design-system]
+# Попадание в фильтр определяет category: в content.md проекта
+# (несколько категорий — через запятую: "3d, type").
+# Проекты без записи в секции идут следом в общем порядке.
+# span и accent в секции переопределяют общие только внутри
+# этого фильтра; без них берутся значения из общей секции.
+#
+# hero — интро-карточка (показывается только в фильтре All):
+#        span = её ширина, accent = цвет контура
+#        (без accent — стандартный бордер)
 
 
 hero 7
@@ -25,7 +34,7 @@ hero 7
 3d-insurance-covers 5 #d3cbc9, #b1a5a5
 3d-dark-story 7 #969a99, #848786
 3d-offices-agents 12 #6b002b, #702443
-3d-boon 4 #020202, #252525
+3d-boon 4 #622d2d, #252525
 3d-double-trouble 8 #16a861, #ee73ae
 3d-ms-dom 4 #e5e9ec, #d6d9db
 3d-ms-avto 4 #e5e9ec, #d6d9db
@@ -43,3 +52,26 @@ hero 7
 2d-yandex-kids 12 #db28d5, #c72a2a
 ds-rgs 6 #f75454, #3e001b
 ds-rgs-icons 6 #3e001b, #f75454
+
+ 
+# порядок при ?category=type
+[Type]
+3d-dark-story 4
+3d-double-trouble 8
+
+# порядок при ?category=3d
+[3d]
+3d-lk-illustrations 5
+3d-success 7
+3d-discount-email 6
+3d-insurance-covers 6
+3d-dark-story 5
+3d-offices-agents 7
+3d-boon 4
+3d-double-trouble 8
+3d-ms-dom 4
+3d-ms-avto 4
+3d-ms-med 4
+3d-okko-party 6
+3d-plasticity 6
+3d-rgs-samoosmotr 12

@@ -13,7 +13,11 @@ function Header() {
 
   const raw = searchParams.get('category')
   const active: Category =
-    raw === 'all' || raw === '3d' || raw === '2d' || raw === 'design-system'
+    raw === 'all' ||
+    raw === '3d' ||
+    raw === '2d' ||
+    raw === 'type' ||
+    raw === 'design-system'
       ? raw
       : 'all'
 

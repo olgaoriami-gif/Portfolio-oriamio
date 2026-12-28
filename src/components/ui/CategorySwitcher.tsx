@@ -1,7 +1,7 @@
 import { motion, LayoutGroup } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
-export type Category = 'all' | '3d' | 'design-system' | '2d'
+export type Category = 'all' | '3d' | 'design-system' | '2d' | 'type'
 
 type CategorySwitcherProps = {
   active: Category
@@ -12,6 +12,7 @@ const categories: { key: Category; label: string }[] = [
   { key: 'all', label: 'All' },
   { key: '3d', label: '3D' },
   { key: '2d', label: '2D' },
+  { key: 'type', label: 'Type' },
   { key: 'design-system', label: 'Design System' },
 ]
 

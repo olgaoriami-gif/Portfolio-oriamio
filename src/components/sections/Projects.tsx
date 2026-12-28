@@ -14,7 +14,11 @@ import { type Category } from '@/components/ui/CategorySwitcher'
 import ProjectCard from '@/components/ui/ProjectCard'
 import ExpandedProject from '@/components/ui/ExpandedProject'
 import ShareButton from '@/components/ui/ShareButton'
-import { portfolioItems, type PortfolioItem } from '@/lib/portfolioData'
+import {
+  itemCategories,
+  portfolioItems,
+  type PortfolioItem,
+} from '@/lib/portfolioData'
 import { isDraft } from '@/lib/drafts'
 import { isLightboxOpen } from '@/lib/lightboxStore'
 import { useAboutState } from '@/lib/aboutStore'
@@ -39,7 +43,7 @@ const heroContent = {
 
 const heroAvatar = `${import.meta.env.BASE_URL}about/foto-avatar.webp`
 
-/** Intro card — always the first grid cell; span/accent come from projects.order */
+/** Intro card — the first grid cell on "All" only; span/accent come from projects.order */
 function HeroCard({ hero }: { hero: typeof heroContent }) {
   const span = projectSpan('hero') ?? 7
   const accent = projectAccent('hero')?.split(',')[0]?.trim()
@@ -101,7 +105,11 @@ function Projects() {
   const navigate = useNavigate()
   const raw = searchParams.get('category')
   const active: Category =
-    raw === 'all' || raw === '3d' || raw === '2d' || raw === 'design-system'
+    raw === 'all' ||
+    raw === '3d' ||
+    raw === '2d' ||
+    raw === 'type' ||
+    raw === 'design-system'
       ? raw
       : 'all'
   const showDrafts = searchParams.has('drafts')
@@ -203,10 +211,13 @@ function Projects() {
             item.type === 'project' &&
             (showDrafts || !isDraft(item.id)) &&
             (active === 'all' ||
-              (mdContent[item.id]?.meta.category ?? item.category) === active),
+              itemCategories(item, mdContent[item.id]?.meta.categories).includes(
+                active,
+              )),
         )
-        // projects.order wins; unlisted ids keep portfolioData order at the end
-        .sort((a, b) => projectRank(a.id) - projectRank(b.id)),
+        // projects.order wins — its [category] section under a filter,
+        // the global list otherwise; unlisted ids sort last
+        .sort((a, b) => projectRank(a.id, active) - projectRank(b.id, active)),
     [active, mdContent, showDrafts],
   )
 
@@ -272,14 +283,14 @@ function Projects() {
           transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="grid grid-cols-1 gap-6 md:grid-cols-12"
         >
-          <HeroCard hero={hero} />
+          {active === 'all' && <HeroCard hero={hero} />}
           {projects.map((project, index) => {
             const parsed = mdContent[project.id]
             const meta = parsed?.meta
             const title = meta?.title ?? project.title ?? project.id
             const image = meta?.cover ?? project.image ?? ''
             const year = meta?.year ?? project.year?.toString()
-            const span = projectSpan(project.id) ?? meta?.span ?? 6
+            const span = projectSpan(project.id, active) ?? meta?.span ?? 6
             const isDynamic = Boolean(parsed)
 
             return (
@@ -340,7 +351,9 @@ function Projects() {
                   borderColor={project.borderColor}
                   bgColor={project.bgColor}
                   accentColor={
-                    projectAccent(project.id) ?? meta?.accent ?? project.accent
+                    projectAccent(project.id, active) ??
+                    meta?.accent ??
+                    project.accent
                   }
                   interactive={isDynamic}
                   hasContent={isDynamic}

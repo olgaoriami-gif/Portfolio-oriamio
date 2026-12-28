@@ -94,11 +94,15 @@ function ProjectPage() {
 
   const title = parsed?.meta.title ?? project.title ?? project.id
   const cover = parsed?.meta.cover ?? project.image
-  const category = parsed?.meta.category ?? project.category ?? ''
+  const category =
+    parsed?.meta.categories?.[0] ??
+    (Array.isArray(project.category) ? project.category[0] : project.category) ??
+    ''
 
   const CATEGORY_LABELS: Record<string, string> = {
     '2d': '2D',
     '3d': '3D',
+    'type': 'Типографика',
     'design-system': 'Дизайн-системы',
   }
   const year = parsed?.meta.year ?? project.year?.toString()

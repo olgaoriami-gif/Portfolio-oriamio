@@ -8,7 +8,9 @@ import type { Category } from '@/components/ui/CategorySwitcher'
  * ---
  * title: Название проекта   # optional, falls back to first "# " heading
  * year: 2024                # optional, shown as a badge and used for sorting
- * category: 3d              # optional, filter category: 2d | 3d | design-system
+ * category: 3d              # optional, filter categories: 2d | 3d | type |
+ *                           # design-system — comma-separated for several
+ *                           # (e.g. "3d, type" shows the card in both filters)
  * cover: img-cover.png      # optional, falls back to first image in the body
  * size: 6                   # optional, card width in grid columns 1–12
  *                           # (words work too: full=12, half=6, third=4, quarter=3)
@@ -21,7 +23,7 @@ import type { Category } from '@/components/ui/CategorySwitcher'
 export type ProjectMeta = {
   title?: string
   year?: string
-  category?: Category
+  categories?: Category[]
   cover?: string
   /** Card width in grid columns, 1–12 */
   span?: number
@@ -148,12 +150,23 @@ function preferWebpInHtml(body: string): string {
   )
 }
 
-/** Normalizes a frontmatter category value: "2D", "ds", "design system" → '2d' | '3d' | 'design-system' */
-function normalizeCategory(value: string): Category | undefined {
-  const v = value.trim().toLowerCase().replace(/[\s_]+/g, '-')
-  if (v === '2d' || v === '3d' || v === 'design-system') return v
-  if (v === 'ds' || v === 'designsystem') return 'design-system'
-  return undefined
+/** Normalizes a frontmatter category value: "2D", "ds", "font" → '2d' | '3d' | 'type' | 'design-system'.
+ *  Accepts a comma-separated list ("3d, type") — the card shows in each filter. */
+function normalizeCategories(value: string): Category[] | undefined {
+  const out: Category[] = []
+  for (const part of value.split(',')) {
+    const v = part.trim().toLowerCase().replace(/[\s_]+/g, '-')
+    const c: Category | undefined =
+      v === '2d' || v === '3d' || v === 'type' || v === 'design-system'
+        ? v
+        : v === 'ds' || v === 'designsystem'
+          ? 'design-system'
+          : v === 'font' || v === 'typography'
+            ? 'type'
+            : undefined
+    if (c && !out.includes(c)) out.push(c)
+  }
+  return out.length ? out : undefined
 }
 
 /** Normalizes a frontmatter size value into a 1–12 column span.
@@ -226,8 +239,8 @@ export function fetchProjectContent(
           meta: {
             title: attrs.title || firstHeading(body),
             year: attrs.year || undefined,
-            category: attrs.category
-              ? normalizeCategory(attrs.category)
+            categories: attrs.category
+              ? normalizeCategories(attrs.category)
               : undefined,
             cover: cover ? resolveAssetPath(cover, contentFile) : undefined,
             span: attrs.size ? normalizeSize(attrs.size) : undefined,
