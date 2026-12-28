@@ -210,6 +210,15 @@ async function writeSiteOg(outFile) {
 
 const baseHtml = await fs.readFile(path.join(DIST_DIR, 'index.html'), 'utf8')
 const today = new Date().toISOString().slice(0, 10)
+
+// Splash covering the prerendered HTML until React mounts and replaces
+// #root — without it the raw text flashes while the JS bundle loads.
+// Crawlers still see the prerendered content behind the fixed overlay.
+const splash = `<style>
+#prerender-splash{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#0e0e0e;color:#ffffff;font:700 24px 'JetBrains Mono',monospace;letter-spacing:-0.02em}
+html[data-theme="light"] #prerender-splash{background:#eeeeee;color:#232323}
+</style>
+<div id="prerender-splash" role="status" aria-label="Загрузка">ORIAMIO</div>`
 const sitemapUrls = [{ loc: `${SITE_URL}/`, lastmod: today }]
 const navItems = []
 
@@ -303,7 +312,7 @@ for (const entry of await fs.readdir(PROJECTS_DIR, { withFileTypes: true })) {
     }),
   ).replace(
     '<div id="root"></div>',
-    `<div id="root"><article class="mx-auto w-full max-w-5xl px-6 py-8">${bodyHtml}</article></div>`,
+    `<div id="root">${splash}<article class="mx-auto w-full max-w-5xl px-6 py-8">${bodyHtml}</article></div>`,
   )
   await fs.writeFile(path.join(distDir, 'index.html'), html)
   sitemapUrls.push({ loc: pageUrl, lastmod: mtime })
@@ -326,7 +335,10 @@ ${navItems
 </main>`
 await fs.writeFile(
   path.join(DIST_DIR, 'index.html'),
-  baseHtml.replace('<div id="root"></div>', `<div id="root">${homeHtml}</div>`),
+  baseHtml.replace(
+    '<div id="root"></div>',
+    `<div id="root">${splash}${homeHtml}</div>`,
+  ),
 )
 
 // llms.txt — summary for AI agents (llmstxt.org convention)
